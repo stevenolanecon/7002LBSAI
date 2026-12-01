@@ -27,6 +27,7 @@ execute:
 import pandas as pd
 import numpy as np
 import statsmodels.formula.api as smf
+from statsmodels.tsa.stattools import adfuller
 
 # Bekes & Kezdi's Ch.12 case studies, sourced from their own official data repo
 # GitHub raw URLs (once pushed to the student data repo):
@@ -34,6 +35,35 @@ import statsmodels.formula.api as smf
 # az_df = pd.read_csv("https://raw.githubusercontent.com/stevenolanecon/7002LBSAI/main/data/arizona_electricity.csv")
 stocks_df = pd.read_csv("data/stocks_monthly.csv", parse_dates=["date"])
 az_df = pd.read_csv("data/arizona_electricity.csv", parse_dates=["date"])
+az_df["month"] = az_df["date"].dt.month
+
+# --- Concrete real-data examples for Trend / Seasonality / Stationarity ---
+_az_concept = az_df[["date", "Q", "dlnQ", "month"]].copy()
+az_trend_chart = _az_concept[["date", "Q"]].assign(
+    date=lambda d: d["date"].dt.strftime("%Y-%m-%d")
+).round(1).to_dict(orient="records")
+
+_month_names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+az_seasonal_chart = [
+    {"label": _month_names[m - 1], "avg": round(v, 1)}
+    for m, v in az_df.groupby("month")["Q"].mean().items()
+]
+
+az_stationarity_chart = _az_concept.dropna(subset=["dlnQ"]).assign(
+    date=lambda d: d["date"].dt.strftime("%Y-%m-%d")
+).round(3).to_dict(orient="records")
+
+# --- Spurious-correlation illustration (Tyler Vigen, "Spurious Correlations") ---
+# Cottage cheese consumption (USDA) vs. violent crime rate (FBI UCR), US, 1990-2021
+# https://tylervigen.com/spurious/correlation/1848_cottage-cheese-consumption_correlates-with_violent-crime-rates
+_cc_years = list(range(1990, 2022))
+_cc_cheese = [3.3, 3.2, 3.1, 2.9, 2.8, 2.7, 2.6, 2.6, 2.6, 2.6, 2.6, 2.6, 2.6, 2.6, 2.7, 2.7,
+              2.6, 2.6, 2.3, 2.4, 2.3, 2.3, 2.3, 2.1, 2.1, 2.1, 2.2, 2.1, 2.1, 2.1, 2.0, 1.9]
+_cc_crime = [729.6, 758.2, 757.7, 747.1, 713.6, 684.5, 636.6, 611, 567.6, 523, 506.5, 504.5,
+             494.4, 475.8, 463.2, 469, 479.3, 471.8, 458.6, 431.9, 404.5, 387.1, 387.8, 369.1,
+             361.6, 373.7, 397.5, 394.9, 383.4, 380.8, 398.5, 387]
+cheese_crime_chart = [{"year": y, "cheese": c, "crime": r} for y, c, r in zip(_cc_years, _cc_cheese, _cc_crime)]
+cheese_crime_r = round(float(np.corrcoef(_cc_cheese, _cc_crime)[0, 1]), 3)
 
 # --- Case study A: Microsoft & S&P 500 ---
 levels_data = stocks_df[["date", "p_MSFT", "p_SP500"]].copy()
@@ -51,6 +81,11 @@ stock_r2 = round(stock_model.rsquared, 2)
 stock_n = int(stock_model.nobs)
 
 scatter_data = stocks_df[["pct_sp500", "pct_msft"]].round(2).to_dict(orient="records")
+
+# The naive answer, actually run: price levels on index levels
+naive_model = smf.ols("p_MSFT ~ p_SP500", data=stocks_df).fit(cov_type="HC1")
+naive_slope = round(naive_model.params["p_SP500"], 3)
+naive_r2 = round(naive_model.rsquared, 2)
 
 _stock_lines = stock_model.summary().as_text().splitlines()
 _stock_cut = next(i for i, l in enumerate(_stock_lines) if l.startswith("Omnibus"))
@@ -74,13 +109,47 @@ _task_walk = np.cumsum(_task_shocks)
 white_noise = [{"t": t, "value": round(float(v), 2)} for t, v in enumerate(_task_shocks)]
 task_walk_data = [{"t": t, "value": round(float(v), 2)} for t, v in enumerate(_task_walk)]
 
+# --- Serial correlation simulation: rho=0.8 vs rho=0 (Gabor's own comparison) ---
+np.random.seed(20261129)
+_e_rho08 = np.random.normal(0, 1, _T)
+_y_rho08 = np.zeros(_T)
+for _t in range(1, _T):
+    _y_rho08[_t] = 0.8 * _y_rho08[_t - 1] + _e_rho08[_t]
+_y_rho0 = np.random.normal(0, 1, _T)
+serial_corr_rho08 = [{"t": t, "value": round(float(v), 2)} for t, v in enumerate(_y_rho08)]
+serial_corr_rho0 = [{"t": t, "value": round(float(v), 2)} for t, v in enumerate(_y_rho0)]
+
+# --- Unit root test (Gabor Ch.12.6/12.U1) ---
+def _adf_row(label, series):
+    stat, pvalue, used_lag, nobs, *_ = adfuller(series.dropna(), autolag="AIC")
+    return {"label": label, "stat": round(float(stat), 2), "pvalue": round(float(pvalue), 4), "lags": int(used_lag), "n": int(nobs)}
+
+unit_root_rows = [
+    _adf_row("p_MSFT (level)", stocks_df["p_MSFT"]),
+    _adf_row("pct_msft (return)", stocks_df["pct_msft"]),
+]
+unit_root_task_rows = [
+    _adf_row("Q (level)", az_df["Q"]),
+    _adf_row("dlnQ (differenced)", az_df["dlnQ"]),
+]
+
 # --- Case study B: Arizona electricity & temperature ---
-az_model_simple_se = smf.ols("dlnQ ~ dCD + dHD", data=az_df).fit(cov_type="HC1")
-az_model_nw = smf.ols("dlnQ ~ dCD + dHD", data=az_df).fit(cov_type="HAC", cov_kwds={"maxlags": 12})
+# Without month dummies first, to show season acting as a confounder (Gabor's column 1)
+az_model_nodum = smf.ols("dlnQ ~ dCD + dHD", data=az_df).fit(cov_type="HAC", cov_kwds={"maxlags": 12})
+# Gabor's main specification: changes plus month dummies
+az_model_simple_se = smf.ols("dlnQ ~ dCD + dHD + C(month)", data=az_df).fit(cov_type="HC1")
+az_model_nw = smf.ols("dlnQ ~ dCD + dHD + C(month)", data=az_df).fit(cov_type="HAC", cov_kwds={"maxlags": 12})
+month_compare_rows = [
+    {"variable": v, "without": f"{az_model_nodum.params[k]:.3f}", "without_se": f"({az_model_nodum.bse[k]:.3f})",
+     "with": f"{az_model_nw.params[k]:.3f}", "with_se": f"({az_model_nw.bse[k]:.3f})"}
+    for v, k in [("ΔCD", "dCD"), ("ΔHD", "dHD")]
+] + [{"variable": "R²", "without": f"{az_model_nodum.rsquared:.2f}", "without_se": "",
+      "with": f"{az_model_nw.rsquared:.2f}", "with_se": ""}]
+dlnq_rho12 = round(az_df["dlnQ"].autocorr(12), 2)
 
 az_df["dlnQ_lag1"] = az_df["dlnQ"].shift(1)
 az_lagdv = az_df.dropna(subset=["dlnQ_lag1"])
-az_model_lagdv = smf.ols("dlnQ ~ dCD + dHD + dlnQ_lag1", data=az_lagdv).fit(cov_type="HC1")
+az_model_lagdv = smf.ols("dlnQ ~ dCD + dHD + dlnQ_lag1 + C(month)", data=az_lagdv).fit(cov_type="HC1")
 
 def _stars(p):
     return "***" if p < 0.01 else "**" if p < 0.05 else "*" if p < 0.1 else ""
@@ -116,7 +185,7 @@ az_df["dCD_lag2"] = az_df["dCD"].shift(2)
 az_df["dHD_lag1"] = az_df["dHD"].shift(1)
 az_df["dHD_lag2"] = az_df["dHD"].shift(2)
 az_lags = az_df.dropna(subset=["dCD_lag1", "dCD_lag2", "dHD_lag1", "dHD_lag2"])
-az_model_lags = smf.ols("dlnQ ~ dCD + dCD_lag1 + dCD_lag2 + dHD + dHD_lag1 + dHD_lag2", data=az_lags).fit(cov_type="HC1")
+az_model_lags = smf.ols("dlnQ ~ dCD + dCD_lag1 + dCD_lag2 + dHD + dHD_lag1 + dHD_lag2 + C(month)", data=az_lags).fit(cov_type="HC1")
 
 lag_rows = [
     {"lag": "Same month", "cd": f"{az_model_lags.params['dCD']:.3f}{_stars(az_model_lags.pvalues['dCD'])}", "hd": f"{az_model_lags.params['dHD']:.3f}{_stars(az_model_lags.pvalues['dHD'])}"},
@@ -139,6 +208,11 @@ _az_diff["date"] = _az_diff["date"].dt.strftime("%Y-%m-%d")
 az_diff_chart = _az_diff.dropna().round(2).to_dict(orient="records")
 
 ojs_define(
+    cheese_crime_chart   = cheese_crime_chart,
+    cheese_crime_r       = cheese_crime_r,
+    az_trend_chart       = az_trend_chart,
+    az_seasonal_chart    = az_seasonal_chart,
+    az_stationarity_chart = az_stationarity_chart,
     levels_data       = levels_data,
     returns_data      = returns_data,
     stock_alpha       = stock_alpha,
@@ -150,13 +224,21 @@ ojs_define(
     random_walks      = random_walks,
     white_noise       = white_noise,
     task_walk_data    = task_walk_data,
+    serial_corr_rho08 = serial_corr_rho08,
+    serial_corr_rho0  = serial_corr_rho0,
     se_compare_rows   = se_compare_rows,
     az_n              = az_n,
+    month_compare_rows = month_compare_rows,
+    dlnq_rho12        = dlnq_rho12,
+    naive_slope       = naive_slope,
+    naive_r2          = naive_r2,
     az_summary_text   = az_summary_text,
     lag_rows          = lag_rows,
     cd_cumulative     = cd_cumulative,
     task_diff_output_text = task_diff_output_text,
     az_diff_chart     = az_diff_chart,
+    unit_root_rows    = unit_root_rows,
+    unit_root_task_rows = unit_root_task_rows,
 )
 ```
 
@@ -170,12 +252,19 @@ ojs_define(
 
 ## How risky is Microsoft stock?
 
+```{=html}
+<style>
+.reveal .mid-code div.sourceCode { font-size: 0.56em !important; }
+.reveal .mid-code div.sourceCode pre.sourceCode { font-size: 1em !important; }
+</style>
+```
+
 ::: {.instructions-box}
 **Business question**: you're considering investing in Microsoft stock. How much does it move when the overall market moves — and how would you even estimate that?
 :::
 
 ::: {.fragment}
-We have real daily data on Microsoft's share price and the S&P 500 index, from December 1997 to December 2018.
+We have Microsoft's share price and the S&P 500 index at the end of every month, from December 1997 to December 2018.
 :::
 
 ## The naive answer
@@ -205,6 +294,9 @@ We have real daily data on Microsoft's share price and the S&P 500 index, from D
 - New opportunities: we can ask how $y$ responds to a change in $x$, immediately or with a delay
 - New complications: frequency, gaps, and — the big one — values that aren't independent of their own past
 
+::: {.fragment}
+One thing that *hasn't* changed: everything here still uncovers an **association**, not automatically a causal effect. "Electricity use responds to temperature" is a real physical mechanism, but a regression alone can't tell us that — it's the same potential-outcomes/DAG reasoning from Week 9, just applied to a series that happens to be ordered in time.
+:::
 ## Trend
 
 $$\Delta y_t = y_t - y_{t-1}$$
@@ -213,11 +305,37 @@ $$\Delta y_t = y_t - y_{t-1}$$
 - **Linear trend**: the change itself is stable on average
 - **Exponential trend**: the *relative* change is stable on average — common for prices, income, anything that compounds
 
+::: {.fragment}
+```{ojs}
+Plot.plot({
+  width: 620, height: 230,
+  x: {label: "Date", type: "utc", ticks: "5 years", tickFormat: "%Y"},
+  y: {label: "Monthly electricity consumption (Q)"},
+  marks: [Plot.line(az_trend_chart, {x: "date", y: "Q", stroke: "#2d6a4f"})]
+})
+```
+
+Arizona's monthly electricity consumption, 2001–2018: a real, visible upward drift as the state's population and demand grew.
+:::
+
 ## Seasonality
 
 - The expected value changes **periodically** — by day of week, month, or hour
 - Can be linear (constant seasonal gaps) or exponential (constant relative gaps)
-- Both trend and seasonality make time series regression genuinely harder than cross-sectional regression
+- Both trend and seasonality make time series regression harder than cross-sectional regression
+
+::: {.fragment}
+```{ojs}
+Plot.plot({
+  width: 620, height: 260,
+  x: {label: "Month", domain: az_seasonal_chart.map(d => d.label)},
+  y: {label: "Avg. consumption (Q)"},
+  marks: [Plot.barY(az_seasonal_chart, {x: "label", y: "avg", fill: "#5b7fbd"}), Plot.ruleY([0])]
+})
+```
+
+Same data, averaged by calendar month: a clear summer peak — air conditioning — with a smaller winter uptick too.
+:::
 
 ## Stationarity
 
@@ -231,13 +349,28 @@ A **stationary** time series has the same expected value and distribution at eve
 - Has an unstable, ever-widening spread — a **random walk**
 :::
 
+::: {.fragment}
+```{ojs}
+{
+  const opts = {x: {type: "utc", ticks: "5 years", tickFormat: "%Y", label: null}};
+  const q = Plot.plot({...opts, width: 300, height: 180, y: {label: "Q (level)"},
+    marks: [Plot.line(az_stationarity_chart, {x: "date", y: "Q", stroke: "#c0392b"})]});
+  const dq = Plot.plot({...opts, width: 300, height: 180, y: {label: "ΔlnQ"},
+    marks: [Plot.ruleY([0]), Plot.line(az_stationarity_chart, {x: "date", y: "dlnQ", stroke: "#2d6a4f"})]});
+  return html`<div style="display:flex;gap:10px;justify-content:center;">${q}${dq}</div>`
+}
+```
+
+Same series, two forms: raw consumption (red) trends and swings with the season — non-stationary. Its log-difference (green) hovers around a stable mean instead — stationary. We'll see exactly how to get from one to the other shortly.
+:::
+
 ## Random walk
 
 $$y_t = y_{t-1} + e_t$$
 
 - Today's value is yesterday's value, plus a completely random, unpredictable shock
 - Whatever happened last period doesn't influence the *size* of today's shock — but $y_t$ still carries forward everything that came before
-- The spread of possible values **grows** the further out you go — genuinely impossible to predict beyond a drift
+- The spread of possible values **grows** the further out you go — impossible to predict beyond a drift
 
 ## Five simulated random walks
 
@@ -252,26 +385,6 @@ Plot.plot({
 })
 ```
 
-<details>
-<summary style="cursor:pointer;color:#2d6a4f;font-size:0.9em;">Show the Python syntax</summary>
-
-```{ojs}
-html`<pre style="font-family:'SF Mono','Menlo',monospace;font-size:0.6em;line-height:1.4;
-                  background:#f6f6f8;border:1px solid #e0e0e6;border-radius:6px;
-                  padding:8px 14px;overflow-x:auto;white-space:pre;">import numpy as np
-import matplotlib.pyplot as plt
-
-T = 100
-for series_id in range(5):
-    steps = np.random.normal(0, 1, T)
-    path = np.concatenate(([0], np.cumsum(steps)))   # all five start at 0
-    plt.plot(path, label=f"Walk {series_id+1}")
-
-plt.legend()
-plt.show()</pre>`
-```
-
-</details>
 
 ::: {.fragment}
 Same random process, five runs, all starting from the same value. Each wanders further from zero as time passes — no reverting, no stable average. Many real business variables (stock prices, market indices) are well approximated by a random walk.
@@ -280,8 +393,6 @@ Same random process, five runs, all starting from the same value. Each wanders f
 ## Task — simulate a random walk yourself
 
 ::: {.instructions-box}
-**Business question**: what does "impossible to predict" actually look like, generated from scratch?
-
 Open the Colab notebook. Using `numpy`, generate 100 random shocks (`np.random.normal`), turn them into a random walk with `np.cumsum`, and plot it with `matplotlib`. Then generate a second series that's just the raw shocks, unsummed, and plot that alongside it. What's different about the two? No further syntax hints.
 :::
 
@@ -321,17 +432,33 @@ Same shocks, two views: red is **stationary**, its cumulative sum (green) is **n
 ## The trap of levels
 
 ```{ojs}
-Plot.plot({
-  width: 700, height: 542,
-  x: {label: "Date", type: "utc", ticks: "5 years", tickFormat: "%Y"},
-  y: {label: "Microsoft price (US$)"},
-  marks: [
-    Plot.line(levels_data, {x: "date", y: "p_MSFT", stroke: "#2d6a4f"}),
-  ],
-})
+{
+  const opts = {x: {type: "utc", ticks: "5 years", tickFormat: "%Y", label: "Date"}};
+  const msft = Plot.plot({...opts, width: 340, height: 460, y: {label: "Microsoft price (US$)"},
+    marks: [Plot.line(levels_data, {x: "date", y: "p_MSFT", stroke: "#2d6a4f"})]});
+  const sp500 = Plot.plot({...opts, width: 340, height: 460, y: {label: "S&P 500 index"},
+    marks: [Plot.line(levels_data, {x: "date", y: "p_SP500", stroke: "#5b7fbd"})]});
+  return html`<div style="display:flex;gap:16px;justify-content:center;">${msft}${sp500}</div>`
+}
 ```
 
-Microsoft's share price, 1998–2018. Climbing for two decades — exactly the shape that makes a naive levels-on-levels regression dangerous.
+Microsoft's share price and the S&P 500 index, 1998–2018 — both climbing for two decades (on very different scales, so each gets its own axis). Exactly the shape that makes a naive levels-on-levels regression dangerous.
+
+## What the naive regression says
+
+::: {.mid-code}
+```{.python}
+naive = smf.ols("p_MSFT ~ p_SP500", data=df).fit(cov_type="HC1")
+```
+:::
+
+```{ojs}
+html`<div style="text-align:center;padding-top:10px;font-size:1.2em;">Slope <b>${naive_slope}</b> &nbsp;&nbsp; R² <b>${naive_r2}</b></div>`
+```
+
+::: {.fragment}
+An R² of ${naive_r2} looks impressive. But both prices climbed for twenty years, so almost anything that also climbed would fit well. The slope is dollars of Microsoft per index point, which isn't a quantity any investor uses. We need series that don't trend.
+:::
 
 ## From levels to returns
 
@@ -359,23 +486,6 @@ Plot.plot({
 })
 ```
 
-<details>
-<summary style="cursor:pointer;color:#2d6a4f;font-size:0.9em;">Show the Python syntax</summary>
-
-```{ojs}
-html`<pre style="font-family:'SF Mono','Menlo',monospace;font-size:0.6em;line-height:1.4;
-                  background:#f6f6f8;border:1px solid #e0e0e6;border-radius:6px;
-                  padding:8px 14px;overflow-x:auto;white-space:pre;">import matplotlib.pyplot as plt
-
-plt.axhline(0, color="grey", linewidth=0.8)
-plt.plot(df["date"], df["pct_msft"], color="green", label="Microsoft")
-plt.plot(df["date"], df["pct_sp500"], color="steelblue", label="S&P 500")
-plt.ylabel("Monthly return (%)")
-plt.legend()
-plt.show()</pre>`
-```
-
-</details>
 
 Both series now hover around a stable average — this is what a stationary series looks like.
 
@@ -398,14 +508,14 @@ html`<pre style="font-family:'SF Mono','Menlo',monospace;font-size:0.52em;line-h
 ```{ojs}
 {
   return html`<div style="text-align:center;padding-top:10px;">
-    <div style="font-size:1.3em;"><b>${stock_beta}</b> — for every 1% the S&P 500 moves, Microsoft moves <b>${stock_beta}%</b></div>
+    <div style="font-size:1.3em;"><b>${stock_beta}</b> — when the S&P 500 moves 1% in a month, Microsoft moves <b>${stock_beta}%</b> on average</div>
     <div style="font-size:1em;color:#666;padding-top:10px;">α = ${stock_alpha}, R² = ${stock_r2}, N = ${stock_n} months</div>
   </div>`
 }
 ```
 
 ::: {.fragment}
-This is Microsoft's **beta** — exactly the concept finance uses to describe how risky a stock is relative to the market.
+This is Microsoft's **beta**, the measure finance uses for how risky a stock is relative to the market. The R² falls from ${naive_r2} (levels) to ${stock_r2} (returns): most of the levels fit was the shared trend.
 :::
 
 ## Scatter and regression line
@@ -421,24 +531,6 @@ Plot.plot({
 })
 ```
 
-<details>
-<summary style="cursor:pointer;color:#2d6a4f;font-size:0.9em;">Show the Python syntax</summary>
-
-```{ojs}
-html`<pre style="font-family:'SF Mono','Menlo',monospace;font-size:0.6em;line-height:1.4;
-                  background:#f6f6f8;border:1px solid #e0e0e6;border-radius:6px;
-                  padding:8px 14px;overflow-x:auto;white-space:pre;">import matplotlib.pyplot as plt
-import numpy as np
-
-plt.scatter(df["pct_sp500"], df["pct_msft"], alpha=0.5)
-
-x_grid = np.linspace(df["pct_sp500"].min(), df["pct_sp500"].max(), 100)
-y_grid = stock_model.params["Intercept"] + stock_model.params["pct_sp500"] * x_grid
-plt.plot(x_grid, y_grid, color="green")
-plt.show()</pre>`
-```
-
-</details>
 
 ---
 
@@ -449,11 +541,24 @@ plt.show()</pre>`
 ## When correlation is just two trends
 
 ::: {.instructions-box}
-Per-capita cheese consumption correlates at 0.947 with the number of people who died getting tangled in their bedsheets (Tyler Vigen, *Spurious Correlations*). Neither causes the other — both simply drifted upward over the same years.
+Cottage cheese consumption per person and the US violent crime rate correlate at **r = ${cheese_crime_r}** over 1990–2021 (Tyler Vigen, *Spurious Correlations*). Neither causes the other — both simply drifted downward over the same three decades.
 :::
 
 ::: {.fragment}
-Trend and seasonality act like **confounders** — omitted variables that create an association where none exists. The regression can't tell the difference between "these move together because they're related" and "these move together because it's 2015 for both of them."
+```{ojs}
+{
+  const opts = {x: {label: "Year", tickFormat: d => String(d)}};
+  const cheese = Plot.plot({...opts, width: 340, height: 280, y: {label: "Cottage cheese (lbs/person)"},
+    marks: [Plot.line(cheese_crime_chart, {x: "year", y: "cheese", stroke: "#2d6a4f"})]});
+  const crime = Plot.plot({...opts, width: 340, height: 280, y: {label: "Violent crime (per 100,000)"},
+    marks: [Plot.line(cheese_crime_chart, {x: "year", y: "crime", stroke: "#c0392b"})]});
+  return html`<div style="display:flex;gap:16px;justify-content:center;">${cheese}${crime}</div>`
+}
+```
+:::
+
+::: {.fragment}
+Trend and seasonality act like **confounders** — omitted variables that create an association where none exists. The regression can't tell the difference between "these move together because they're related" and "these move together because they're both just declining over the same thirty years."
 :::
 
 ## The fix: differencing
@@ -483,7 +588,7 @@ $$y_t^E = \alpha + \beta x_t + \delta_{Jan} + \delta_{Feb} + \dots + \delta_{Nov
 Using the Arizona electricity data, compute both `.diff()` (absolute) and `.pct_change()` (relative, ×100) on `Q`, the monthly consumption. Plot the two transformed series against the raw levels. Does either look more stable? No further syntax hints.
 :::
 
-## What you should have found
+## What you should have found {.smaller}
 
 ```{ojs}
 html`<pre style="font-family:'SF Mono','Menlo',monospace;font-size:0.5em;line-height:1.3;
@@ -510,6 +615,92 @@ html`<pre style="font-family:'SF Mono','Menlo',monospace;font-size:0.5em;line-he
 Both transformations remove the trend — you can see it directly: the raw level climbs steadily, both differenced versions hover around zero instead. The choice between them is usually about interpretation (units vs. percent), not which one "works." Gabor's own case study found the difference between percent and log changes was negligible here too.
 :::
 
+::: {.fragment}
+What's left is seasonality: the monthly change still repeats every year (its correlation with the change twelve months earlier is ${dlnq_rho12}). Differencing doesn't remove that. Month dummies do, as the case study below shows.
+:::
+
+---
+
+## Testing for a random walk, formally
+
+---
+
+## Is it really a random walk? {.smaller}
+
+- We've drawn random walks and eyeballed the Microsoft chart — but how do we actually know, rather than guess?
+- **Unit root test**: fit $y_t = \alpha + \rho y_{t-1} + e_t$, and test whether $\rho = 1$
+- $\rho = 1$ is a **unit root** — the series is a random walk, its spread growing forever. $\rho < 1$ means it reverts to a stable mean — stationary, or close to it
+
+::: {.fragment}
+$H_0: \rho = 1$ (unit root, random walk) vs. $H_1: \rho < 1$ (stationary). We want to **reject** $H_0$ before trusting a levels regression on that series.
+:::
+
+::: {.fragment}
+`statsmodels` runs this as the **Augmented Dickey-Fuller test** — Gabor & Kézdi's own textbook uses a close relative, the Phillips-Perron test, built on exactly the regression above. Same question, same hypotheses; a **large** p-value means we can't reject a unit root either way.
+
+```{.python}
+from statsmodels.tsa.stattools import adfuller
+
+stat, pvalue, used_lag, nobs, crit_values, icbest = adfuller(df["p_MSFT"], autolag="AIC")
+```
+:::
+
+## Testing Microsoft's stock price
+
+::: {.mid-code}
+```{.python}
+for col in ["p_MSFT", "pct_msft"]:
+    stat, pvalue, *_ = adfuller(df[col].dropna(), autolag="AIC")
+    print(col, round(stat, 2), round(pvalue, 4))
+```
+:::
+
+```{ojs}
+{
+  return html`<table style="margin:16px auto 0;font-family:sans-serif;font-size:1.1em;border-collapse:collapse;">
+    <tr style="border-bottom:2px solid #1a1a2e;"><th style="padding:6px 24px;">Series</th><th style="padding:6px 24px;">ADF statistic</th><th style="padding:6px 24px;">p-value</th></tr>
+    ${unit_root_rows.map(d => `<tr style="border-bottom:1px solid #ddd;"><td style="padding:5px 24px;">${d.label}</td><td style="padding:5px 24px;text-align:center;">${d.stat}</td><td style="padding:5px 24px;text-align:center;font-weight:700;">${d.pvalue.toFixed(4)}</td></tr>`).join('')}
+  </table>`
+}
+```
+
+::: {.fragment}
+The **price level** has a p-value of essentially 1 — nowhere close to rejecting a unit root, exactly consistent with a random walk. The **monthly return** has a p-value of 0.000 — comfortably rejects it, confirming what "returns look stationary" already suggested by eye.
+:::
+
+## Task — test it yourself
+
+::: {.instructions-box}
+Using the Arizona electricity data, run `adfuller()` on `Q` (the raw monthly consumption level) and on `dlnQ` (its log-difference — the same transformation from a couple of slides ago). What does each test tell you? No further syntax hints.
+:::
+
+## What you should have found
+
+```{ojs}
+{
+  return html`<table style="margin:16px auto 0;font-family:sans-serif;font-size:1.1em;border-collapse:collapse;">
+    <tr style="border-bottom:2px solid #1a1a2e;"><th style="padding:6px 24px;">Series</th><th style="padding:6px 24px;">ADF statistic</th><th style="padding:6px 24px;">p-value</th></tr>
+    ${unit_root_task_rows.map(d => `<tr style="border-bottom:1px solid #ddd;"><td style="padding:5px 24px;">${d.label}</td><td style="padding:5px 24px;text-align:center;">${d.stat}</td><td style="padding:5px 24px;text-align:center;font-weight:700;">${d.pvalue.toFixed(4)}</td></tr>`).join('')}
+  </table>`
+}
+```
+
+::: {.fragment}
+`Q` can't reject a unit root at conventional significance (p ≈ 0.25) — consistent with the trend and seasonality we already saw in it. `dlnQ` rejects it overwhelmingly (p ≈ 0.000) — confirming that the differencing a moment ago genuinely produced a stationary series, not just a tidier-looking one.
+:::
+
+## Practical implications
+
+Gábor & Kézdi's own checklist — the thing we've actually just done, start to finish:
+
+- **Check if your variable is stationary** — visualise it, *and* run a unit-root test
+- **If it's trending, or a random walk** — take differences, or percent/log changes (rarely, difference twice if one pass still has a unit root)
+- **If it's seasonal** — include seasonal dummies
+
+::: {.fragment}
+With that confirmed, on to the next way a time series regression can go wrong: serial correlation.
+:::
+
 ---
 
 ## Serial correlation
@@ -524,6 +715,28 @@ $$\rho_1 = Corr[y_t, y_{t-1}]$$
 - $\rho_1 = 0$ means no serial correlation — "white noise," order doesn't matter, just like cross-sectional data
 - Positive serial correlation: if $y_t$ is above average, $y_{t+1}$ is more likely to be above average too
 
+## Two simulated series
+
+```{ojs}
+{
+  const opts = {x: {label: "Time period"}, y: {label: "Value", domain: [-4, 4]}};
+  const high = Plot.plot({...opts, width: 340, height: 360,
+    marks: [Plot.ruleY([0]), Plot.line(serial_corr_rho08, {x: "t", y: "value", stroke: "#2d6a4f"})]});
+  const none = Plot.plot({...opts, width: 340, height: 360,
+    marks: [Plot.ruleY([0]), Plot.line(serial_corr_rho0, {x: "t", y: "value", stroke: "#c0392b"})]});
+  return html`<div>
+    <div style="display:flex;gap:16px;justify-content:center;">
+      <div style="text-align:center;"><div style="font-family:sans-serif;font-weight:700;">ρ = 0.8</div>${high}</div>
+      <div style="text-align:center;"><div style="font-family:sans-serif;font-weight:700;">ρ = 0</div>${none}</div>
+    </div>
+  </div>`
+}
+```
+
+::: {.instructions-box}
+Same scale, same length, same kind of random shock each period. The left series tends to stay on whichever side of zero it's already on — long runs above, long runs below. The right series has no memory of its own past at all: it crosses zero constantly, with no persistence.
+:::
+
 ## Why this breaks the standard errors
 
 - Serial correlation **doesn't bias the coefficient** — but it makes the usual standard errors wrong, often badly so
@@ -536,21 +749,30 @@ Two fixes:
 2. **Include a lagged dependent variable** in the regression itself — usually one lag is enough
 :::
 
-## Case study: electricity and temperature
+## Case study: electricity and temperature {.smaller}
 
-- Monthly residential electricity consumption in Arizona, and temperature — measured as **cooling degree days** and **heating degree days** — 2001–2018
+- Monthly residential electricity use in Arizona, and temperature measured as **cooling degree days** and **heating degree days**, 2001–2018
 - Business question: how much does electricity demand change when temperature changes?
+- Both are in changes (log change in consumption, change in degree days). We fit it twice: without and with month dummies
 
+::: {.mid-code}
 ```{.python}
-# cov_type="HAC" is Newey-West standard errors; maxlags is how many lags to account for
+# cov_type="HAC" is Newey-West standard errors; maxlags is how many lags to allow for
 smf.ols("dlnQ ~ dCD + dHD", data=df).fit(cov_type="HAC", cov_kwds={"maxlags": 12})
+smf.ols("dlnQ ~ dCD + dHD + C(month)", data=df).fit(cov_type="HAC", cov_kwds={"maxlags": 12})
 ```
+:::
 
 ```{ojs}
-html`<pre style="font-family:'SF Mono','Menlo',monospace;font-size:0.5em;line-height:1.35;
-                  background:#f6f6f8;border:1px solid #e0e0e6;border-radius:6px;
-                  padding:8px 14px;overflow-x:auto;white-space:pre;">${az_summary_text}</pre>`
+html`<table style="margin:10px auto 0;font-family:sans-serif;font-size:0.95em;border-collapse:collapse;">
+  <tr style="border-bottom:2px solid #1a1a2e;"><th style="padding:5px 18px;"></th><th style="padding:5px 18px;" colspan="2">Without month dummies</th><th style="padding:5px 18px;" colspan="2">With month dummies</th></tr>
+  ${month_compare_rows.map(d => `<tr style="border-bottom:1px solid #ddd;"><td style="padding:4px 18px;">${d.variable}</td><td style="padding:4px 12px;text-align:center;">${d.without}</td><td style="padding:4px 12px;text-align:center;color:#555;">${d.without_se}</td><td style="padding:4px 12px;text-align:center;font-weight:700;">${d.with}</td><td style="padding:4px 12px;text-align:center;color:#555;">${d.with_se}</td></tr>`).join('')}
+</table>`
 ```
+
+::: {.fragment}
+The season drives both temperature and electricity use (air conditioning in summer, holidays in December), so without month dummies the temperature coefficients pick up part of the season and come out about twice as large. With them, one more cooling degree day in a month goes with about 1.7% more electricity use. This matches the textbook's own result.
+:::
 
 ## Comparing standard errors, for real
 
@@ -569,7 +791,7 @@ html`<pre style="font-family:'SF Mono','Menlo',monospace;font-size:0.5em;line-he
 ```
 
 ::: {style="font-size:0.75em;color:#999;margin-top:12px;"}
-N = ${az_n} months. All three approaches agree closely here — a sign the serial correlation in this particular series isn't severe, not that the correction was unnecessary to check.
+All three include month dummies; N = ${az_n} months. The three approaches agree closely here, a sign that the serial correlation left in this series isn't severe. That's worth checking, not assuming.
 :::
 
 ---
@@ -598,32 +820,17 @@ $\beta_0$: same-period effect. $\beta_1$: how much more $y$ changes *next* perio
 }
 ```
 
-<details>
-<summary style="cursor:pointer;color:#2d6a4f;font-size:0.9em;">Show the Python syntax</summary>
-
-```{ojs}
-html`<pre style="font-family:'SF Mono','Menlo',monospace;font-size:0.6em;line-height:1.4;
-                  background:#f6f6f8;border:1px solid #e0e0e6;border-radius:6px;
-                  padding:8px 14px;overflow-x:auto;white-space:pre;">df["dCD_lag1"] = df["dCD"].shift(1)
-df["dCD_lag2"] = df["dCD"].shift(2)
-df["dHD_lag1"] = df["dHD"].shift(1)
-df["dHD_lag2"] = df["dHD"].shift(2)
-df_lags = df.dropna(subset=["dCD_lag1", "dCD_lag2", "dHD_lag1", "dHD_lag2"])
-
-model_lags = smf.ols(
-    "dlnQ ~ dCD + dCD_lag1 + dCD_lag2 + dHD + dHD_lag1 + dHD_lag2",
-    data=df_lags
-).fit(cov_type="HC1")
-
-cumulative_effect = (
-    model_lags.params["dCD"] + model_lags.params["dCD_lag1"] + model_lags.params["dCD_lag2"]
-)</pre>`
+::: {.mid-code}
+```{.python}
+df["dCD_lag1"] = df["dCD"].shift(1)   # and the same for lag 2, and for dHD
+model_lags = smf.ols("dlnQ ~ dCD + dCD_lag1 + dCD_lag2 + dHD + dHD_lag1 + dHD_lag2 + C(month)",
+                     data=df).fit(cov_type="HC1")
 ```
+:::
 
-</details>
 
 ::: {.fragment}
-Cumulative effect of ΔCD across all three months: **${cd_cumulative}**. There's a real propagation effect here — people don't fully adjust their electricity use the moment the weather changes.
+With month dummies, the cumulative effect of ΔCD across the three months is **${cd_cumulative}**. Part of the effect arrives a month later: people don't fully adjust their electricity use the moment the weather changes.
 :::
 
 ---
@@ -662,25 +869,25 @@ print(
 ```
 
 - Once returns replace levels, the spurious-trend problem disappears — the real relationship is a beta of **${stock_beta}**: Microsoft moves noticeably more than the market, in the same direction
-- The Arizona case study shows the same discipline pays off differently — differencing and Newey-West SEs don't change the story much here, but checking mattered
+- In the Arizona case, differencing wasn't enough: month dummies halved the temperature coefficients. Newey-West SEs changed little, but they had to be checked
 
 ## Summary
 
-- Time series data brings genuine opportunities — same-unit comparisons over time — and genuine hazards: trend, seasonality, and random walk all threaten spurious results
+- Time series data lets us follow one unit over time, but trend, seasonality and random walks can all produce spurious results
 - First differences (or percent/log changes) are the standard fix for trend; seasonal dummies handle seasonality
 - Serial correlation doesn't bias coefficients, but breaks standard errors — Newey-West SEs or a lagged DV both fix it
 - Effects can arrive with a delay — lags let a regression capture that directly
 
 ## Online session
 
-See **week11-online.html** — forecasting from time series data: cross-validation for time series, long- and short-horizon forecasting, ARIMA, and VAR.
+Forecasting from time series data: cross-validation for time series, long- and short-horizon forecasts, ARIMA and VAR.
 
 ## Coming up
 
 ::: {style="text-align: center; padding-top: 60px;"}
-[**Week 12: Assessment Review**]{style="font-size: 1.4em; color: #2d6a4f; padding-top: 20px; display:block;"}
+[**Week 12: Portfolio presentations and assessment review**]{style="font-size: 1.4em; color: #2d6a4f; padding-top: 20px; display:block;"}
 
 ::: {.fragment style="padding-top:40px;"}
-*The module's final week — bringing everything together for the portfolio*
+*Submit your notebook by 10am, then present it in the workshop*
 :::
 :::

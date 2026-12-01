@@ -90,6 +90,7 @@ weeks = [
     {"n": 11, "topic": "Time Series", "status": "pending",
      "links": [
          ("Workshop slides", "week11-slides.html", False),
+         ("Workshop slides (no answers)", "week11-slides-no-answers.html", False),
          ("Online session", "week11-online-slides.html", False),
      ]},
     {"n": 12, "topic": "Portfolio Presentations", "status": "live",
