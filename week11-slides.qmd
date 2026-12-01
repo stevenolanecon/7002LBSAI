@@ -303,7 +303,14 @@ $$\Delta y_t = y_t - y_{t-1}$$
 
 - **Positive trend**: $E[\Delta y_t] > 0$ on average. Negative trend is the mirror image.
 - **Linear trend**: the change itself is stable on average
+
+$$E[\Delta y_t] \approx \text{constant over time}$$
+
+## Trend (continued)
+
 - **Exponential trend**: the *relative* change is stable on average — common for prices, income, anything that compounds
+
+$$E\left[\frac{\Delta y_t}{y_{t-1}}\right] \approx \text{constant over time}$$
 
 ::: {.fragment}
 ```{ojs}
@@ -443,6 +450,27 @@ Same shocks, two views: red is **stationary**, its cumulative sum (green) is **n
 ```
 
 Microsoft's share price and the S&P 500 index, 1998–2018 — both climbing for two decades (on very different scales, so each gets its own axis). Exactly the shape that makes a naive levels-on-levels regression dangerous.
+
+## Time series regression, same notation
+
+- Regression on time series data is defined and estimated exactly the same way as any other regression
+- We just add one thing: a **time index**, on both $y_t$ and $x_t$
+- That index reminds us the data is ordered in time — and matters later, once we start adding other time periods to the regression
+
+$$y_t^E = \alpha + \beta x_t$$
+
+## Regression in differences
+
+- Instead of the level of $y$ and the level of $x$, we can regress the **change** in $y$ on the change in $x$
+- A change in a variable is a **first difference** — the difference between time $t$ and the previous period, $t-1$
+
+$$\Delta y_t = y_t - y_{t-1}$$
+
+$$\Delta y_t^E = \alpha + \beta \Delta x_t$$
+
+::: {.fragment}
+$\alpha$ is the average change in $y$ when $x$ doesn't change at all. $\beta$ shows how much *more* $y$ is expected to change when $x$ changes by one more unit — "more" matters here, because $y$ was already expected to change by $\alpha$ even with $x$ standing still.
+:::
 
 ## What the naive regression says
 
@@ -638,11 +666,13 @@ $H_0: \rho = 1$ (unit root, random walk) vs. $H_1: \rho < 1$ (stationary). We wa
 ::: {.fragment}
 `statsmodels` runs this as the **Augmented Dickey-Fuller test** — Gabor & Kézdi's own textbook uses a close relative, the Phillips-Perron test, built on exactly the regression above. Same question, same hypotheses; a **large** p-value means we can't reject a unit root either way.
 
+:::: {.mid-code}
 ```{.python}
 from statsmodels.tsa.stattools import adfuller
 
 stat, pvalue, used_lag, nobs, crit_values, icbest = adfuller(df["p_MSFT"], autolag="AIC")
 ```
+::::
 :::
 
 ## Testing Microsoft's stock price
