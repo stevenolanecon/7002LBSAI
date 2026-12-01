@@ -581,6 +581,11 @@ $$y_t^E = \alpha + \beta x_t + \delta_{Jan} + \delta_{Feb} + \dots + \delta_{Nov
 
 - One category held out as reference, exactly like any other categorical variable since Week 6
 
+## The data: Arizona electricity
+
+- `Q`: monthly residential electricity consumption in Arizona, in millions of kWh
+- February 2001 to March 2018 — 206 months, one row per month
+
 ## Task — absolute vs. relative differences
 
 ::: {.instructions-box}
