@@ -201,45 +201,107 @@ Two approaches, matched to the horizon:
 - **Rolling window** — for short-horizon forecasts, where serial correlation matters. Training data always precedes the test set, so nothing "sees the future."
 :::
 
+```{ojs}
+//| output: false
+function cvFigure(dotRows, brackets) {
+  const n = dotRows[0].length;
+  const dotGap = 26, dotR = 6.5;
+  const marginLeft = 14, marginTop = 16, rowGap = 34;
+  const lineExtra = 24;
+  const svgWidth = marginLeft + (n - 1) * dotGap + lineExtra + 40;
+  const svgHeight = marginTop + (dotRows.length - 1) * rowGap + (brackets ? 66 : 20);
+
+  let body = "";
+  dotRows.forEach((row, r) => {
+    const y = marginTop + r * rowGap;
+    const lineEndX = marginLeft + (n - 1) * dotGap + (r === 0 ? lineExtra : 10);
+    body += `<line x1="${marginLeft}" y1="${y}" x2="${lineEndX}" y2="${y}" stroke="#555" stroke-width="1.3"/>`;
+    if (r === 0) {
+      body += `<path d="M ${lineEndX} ${y} L ${lineEndX - 7} ${y - 4} L ${lineEndX - 7} ${y + 4} Z" fill="#555"/>`;
+      body += `<text x="${lineEndX + 6}" y="${y + 4}" font-family="sans-serif" font-size="12" fill="#555">time</text>`;
+    }
+    row.forEach((color, c) => {
+      const x = marginLeft + c * dotGap;
+      body += `<circle cx="${x}" cy="${y}" r="${dotR}" fill="${color}" stroke="#333" stroke-width="0.8"/>`;
+    });
+  });
+
+  if (brackets) {
+    const bracketY = marginTop + (dotRows.length - 1) * rowGap + 16;
+    brackets.forEach(({label, start, end}) => {
+      const x0 = marginLeft + start * dotGap - dotGap / 2;
+      const x1 = marginLeft + (end - 1) * dotGap + dotGap / 2;
+      body += `<line x1="${x0}" y1="${bracketY}" x2="${x1}" y2="${bracketY}" stroke="#333" stroke-width="1.2"/>`;
+      body += `<line x1="${x0}" y1="${bracketY}" x2="${x0}" y2="${bracketY - 7}" stroke="#333" stroke-width="1.2"/>`;
+      body += `<line x1="${x1}" y1="${bracketY}" x2="${x1}" y2="${bracketY - 7}" stroke="#333" stroke-width="1.2"/>`;
+      body += `<text x="${(x0 + x1) / 2}" y="${bracketY + 20}" font-family="sans-serif" font-size="13" fill="#1a1a2e" text-anchor="middle" font-weight="600">${label}</text>`;
+    });
+  }
+
+  return `<svg width="${svgWidth}" height="${svgHeight}" viewBox="0 0 ${svgWidth} ${svgHeight}">${body}</svg>`;
+}
+```
+
+```{ojs}
+//| output: false
+cvTrain = "#2d6a4f"
+cvTest = "#5b7fbd"
+cvHoldout = "#e0b23e"
+cvUnused = "#c9c9c9"
+cvPool = 20
+cvHoldoutWidth = 4
+cvN = cvPool + cvHoldoutWidth
+```
+
+```{ojs}
+//| output: false
+insertTestRows = {
+  const testWidth = 4;
+  const starts = [1, 5, 9, 13, 16];
+  return starts.map(start => d3.range(cvN).map(c =>
+    c >= cvPool ? cvHoldout : (c >= start && c < start + testWidth ? cvTest : cvTrain)
+  ));
+}
+```
+
+```{ojs}
+//| output: false
+rollingWindowRows = {
+  const trainWidth = 8, testWidth = 4;
+  const starts = [0, 2, 4, 6, 8];
+  return starts.map(start => d3.range(cvN).map(c => {
+    if (c >= cvPool) return cvHoldout;
+    if (c >= start && c < start + trainWidth) return cvTrain;
+    if (c >= start + trainWidth && c < start + trainWidth + testWidth) return cvTest;
+    return cvUnused;
+  }));
+}
+```
+
 ## Insert test sets, visually
 
 ```{ojs}
-{
-  const rows = 4, cols = 20;
-  const testStart = [2, 7, 12, 16];
-  const rowsHtml = d3.range(rows).map(r => {
-    const cells = d3.range(cols).map(c => {
-      const inTest = c >= testStart[r] && c < testStart[r] + 3;
-      return `<div style="width:22px;height:20px;background:${inTest ? '#5b7fbd' : '#7fbf7f'};border:1px solid white;display:inline-block;"></div>`;
-    }).join('');
-    return `<div style="margin-bottom:4px;"><span style="display:inline-block;width:60px;font-family:sans-serif;font-size:0.75em;">Set ${r+1}</span>${cells}</div>`;
-  }).join('');
-  return html`<div>${rowsHtml}<div style="font-family:sans-serif;font-size:0.75em;color:#555;margin-top:8px;">
-    <span style="color:#2d6a4f;">■</span> training &nbsp; <span style="color:#5b7fbd;">■</span> test — test sets scattered through the series, training uses everything else
-  </div></div>`
-}
+html`${cvFigure(insertTestRows, [
+  {label: "Training", start: 0, end: 16},
+  {label: "Test", start: 16, end: 20},
+  {label: "Holdout", start: 20, end: 24},
+])}`
 ```
+
+Five possible test-set positions, slid along the training data — training uses everything else, including observations that come after the test set. The holdout stays fixed at the end throughout.
 
 ## Rolling window, visually
 
 ```{ojs}
-{
-  const rows = 4, cols = 20;
-  const trainEnd = [6, 9, 12, 15];
-  const rowsHtml = d3.range(rows).map(r => {
-    const cells = d3.range(cols).map(c => {
-      let color = "#eee";
-      if (c < trainEnd[r]) color = "#2d6a4f";
-      else if (c < trainEnd[r] + 3) color = "#5b7fbd";
-      return `<div style="width:22px;height:20px;background:${color};border:1px solid white;display:inline-block;"></div>`;
-    }).join('');
-    return `<div style="margin-bottom:4px;"><span style="display:inline-block;width:60px;font-family:sans-serif;font-size:0.75em;">Set ${r+1}</span>${cells}</div>`;
-  }).join('');
-  return html`<div>${rowsHtml}<div style="font-family:sans-serif;font-size:0.75em;color:#555;margin-top:8px;">
-    <span style="color:#2d6a4f;">■</span> training &nbsp; <span style="color:#5b7fbd;">■</span> test — training always precedes test, the window rolls forward
-  </div></div>`
-}
+html`${cvFigure(rollingWindowRows, [
+  {label: "Unused", start: 0, end: 8},
+  {label: "Training", start: 8, end: 16},
+  {label: "Test", start: 16, end: 20},
+  {label: "Holdout", start: 20, end: 24},
+])}`
 ```
+
+Training always precedes test, and the whole window rolls forward — data the window hasn't reached yet, or has already passed, stays unused. The holdout stays fixed at the end throughout.
 
 ---
 
@@ -252,6 +314,18 @@ Two approaches, matched to the horizon:
 - **Average change**: $\hat y_{T+H} = y_T + H \times \widehat{\Delta y}$ — carries forward from the last observation
 - **Trend line**: $\hat y_t = \hat\alpha + \hat\delta t$ — assumes $y$ stays close to a fitted line, so one unusual last observation matters less
 - Neither is inherently better — depends whether you trust the series to keep going from where it is, or to revert to its long-run pattern
+
+## How to model seasonality
+
+- Add a **dummy variable** for each season — month, day of week, or whichever cycle actually matters
+- One category held out as reference, exactly like any other categorical variable (Week 6)
+
+$$y_t^E = \alpha + \delta t + \gamma_{Feb} D_{Feb} + \gamma_{Mar} D_{Mar} + \dots + \gamma_{Dec} D_{Dec}$$
+
+::: {.fragment}
+- Real seasonality is rarely just one cycle — month **and** day of week can both matter, plus special events (holidays, school terms), and interactions between them (weekends behave differently in summer than in winter)
+- Each addition is one more set of dummies: the model grows, and so does the risk of fitting a few unusual weekends as if they were "seasonality"
+:::
 
 ## Case study: swimming pool ticket sales
 
@@ -356,6 +430,12 @@ Month only does exactly as well as trend plus month: the trend adds nothing here
 
 ---
 
+## What ARIMA is for
+
+- Short-horizon forecasts lean on whatever's left once trend and seasonality are stripped out: the **serial correlation** in the remaining ups and downs — the same correlation that broke our standard errors in the workshop
+- **ARIMA** (AutoRegressive Integrated Moving Average) is a general-purpose way to model that leftover correlation, rather than guessing its shape by eye
+- Built up one piece at a time: **AR** — predict from the series' own past values; **I** — difference first, if the series isn't stationary; **MA** — predict from past shocks instead of past values
+
 ## Autoregressive models
 
 $$y_t^E = \beta_0 + \beta_1 y_{t-1}$$
@@ -363,6 +443,10 @@ $$y_t^E = \beta_0 + \beta_1 y_{t-1}$$
 - The simplest **AR(1)** model: today's value predicted from yesterday's alone
 - $\beta_1$ is just the first-order serial correlation coefficient from the workshop, wearing a forecasting hat
 - $\beta_1 = 1$ is a random walk (a unit root — this morning's test again, now put to work); $\beta_1 = 0$ is white noise — nothing left to forecast from the series itself
+
+::: {.fragment}
+Same serial correlation, opposite reaction: in the workshop it was a problem to fix, because it broke the standard errors of an explanatory model. Here it's the whole point — if today's value is correlated with yesterday's, that correlation is exactly what lets us predict it.
+:::
 
 ## Forecasting further ahead with AR(1)
 
@@ -489,6 +573,20 @@ html`<p>Best model: <b>${best_arima_label}</b>, holdout RMSE <b>${best_arima_rms
 $$y_t^E = \beta_{10} + \beta_{11}y_{t-1} + \beta_{12}x_{t-1} \qquad x_t^E = \beta_{20} + \beta_{21}y_{t-1} + \beta_{22}x_{t-1}$$
 
 - More coefficients to estimate means more estimation error — the hope is that $x$ still nets out an improvement
+
+## Forecasting further ahead with VAR
+
+One period ahead only needs the first equation — $y_T$ and $x_T$ are both already known:
+
+$$\hat y_{T+1} = \hat\beta_{10} + \hat\beta_{11} y_T + \hat\beta_{12} x_T$$
+
+::: {.fragment}
+Further ahead needs **both** equations — $x$ has to be forecast too, then fed back in just like $y$:
+
+$$\hat y_{T+2} = \hat\beta_{10} + \hat\beta_{11}\hat y_{T+1} + \hat\beta_{12}\hat x_{T+1}$$
+
+where $\hat x_{T+1} = \hat\beta_{20} + \hat\beta_{21} y_T + \hat\beta_{22} x_T$ comes from the second equation. The same recursive plug-back-in as AR(1) — just with two series doing it together.
+:::
 
 ## Does it help here? {.smaller}
 
