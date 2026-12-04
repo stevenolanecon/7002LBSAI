@@ -21,7 +21,6 @@ execute:
   warning: false
   message: false
 ---
-
 ```{python}
 import pandas as pd
 import numpy as np
@@ -828,20 +827,7 @@ model = smf.ols("pct_msft ~ pct_sp500", data=df).fit(cov_type="HC1")
 print(model.params)
 ```
 
-```{python}
-#| output: asis
-_lines = (
-    f"Intercept&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{stock_alpha}<br>"
-    f"pct_sp500&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{stock_beta}"
-)
-print(
-    '::: {style="font-family: monospace; font-size: 0.85em; background: #f8f8f8; '
-    'border-left: 4px solid #457b9d; padding: 14px 20px; border-radius: 4px; line-height: 1.9;"}\n'
-    f'{_lines}\n:::'
-)
-```
-
-- Once returns replace levels, the spurious-trend problem disappears — the real relationship is a beta of **${stock_beta}**: Microsoft moves noticeably more than the market, in the same direction
+- Once returns replace levels, the spurious-trend problem disappears, and what's left is Microsoft's beta, the slope we estimated earlier: it moves noticeably more than the market, in the same direction
 - In the Arizona case, differencing wasn't enough: month dummies halved the temperature coefficients. Newey-West SEs changed little, but they had to be checked
 
 ## Summary

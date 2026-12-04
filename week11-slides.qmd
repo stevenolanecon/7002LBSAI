@@ -21,7 +21,6 @@ execute:
   warning: false
   message: false
 ---
-
 ```{python}
 import pandas as pd
 import numpy as np
@@ -129,7 +128,8 @@ unit_root_rows = [
 ]
 unit_root_task_rows = [
     _adf_row("Q (level)", az_df["Q"]),
-    _adf_row("dlnQ (differenced)", az_df["dlnQ"]),
+    _adf_row("dlnQ (log-difference)", az_df["dlnQ"]),
+    _adf_row("Q.diff() (plain difference)", az_df["Q"].diff()),
 ]
 
 # --- Case study B: Arizona electricity & temperature ---
@@ -720,7 +720,7 @@ Using the Arizona electricity data, run `adfuller()` on `Q` (the raw monthly con
 ```
 
 ::: {.fragment}
-`Q` can't reject a unit root at conventional significance (p ≈ 0.25) — consistent with the trend and seasonality we already saw in it. `dlnQ` rejects it overwhelmingly (p ≈ 0.000) — confirming that the differencing a moment ago genuinely produced a stationary series, not just a tidier-looking one.
+`Q` can't reject a unit root at conventional significance (p ≈ 0.25) — consistent with the trend and seasonality we already saw in it. `dlnQ` rejects it overwhelmingly (p ≈ 0.000) — confirming that the differencing a moment ago genuinely produced a stationary series, not just a tidier-looking one. If you differenced `Q` itself rather than taking the log-difference, you'll get a different statistic (about −9.9), but the same conclusion. The statistic also moves with how many lags the test chooses, so compare the p-values, not the exact statistics.
 :::
 
 ## Practical implications
@@ -889,20 +889,7 @@ model = smf.ols("pct_msft ~ pct_sp500", data=df).fit(cov_type="HC1")
 print(model.params)
 ```
 
-```{python}
-#| output: asis
-_lines = (
-    f"Intercept&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{stock_alpha}<br>"
-    f"pct_sp500&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{stock_beta}"
-)
-print(
-    '::: {style="font-family: monospace; font-size: 0.85em; background: #f8f8f8; '
-    'border-left: 4px solid #457b9d; padding: 14px 20px; border-radius: 4px; line-height: 1.9;"}\n'
-    f'{_lines}\n:::'
-)
-```
-
-- Once returns replace levels, the spurious-trend problem disappears — the real relationship is a beta of **${stock_beta}**: Microsoft moves noticeably more than the market, in the same direction
+- Once returns replace levels, the spurious-trend problem disappears, and what's left is Microsoft's beta, the slope we estimated earlier: it moves noticeably more than the market, in the same direction
 - In the Arizona case, differencing wasn't enough: month dummies halved the temperature coefficients. Newey-West SEs changed little, but they had to be checked
 
 ## Summary
