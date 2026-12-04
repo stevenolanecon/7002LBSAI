@@ -676,7 +676,7 @@
     "href": "index.html#weeks",
     "title": "Research Methods in Analytics",
     "section": "Weeks",
-    "text": "Weeks\nWorkshop and online-session slides, published as each week runs.\n\n\n\n\nWeek 01Distributions and Summarising Data\n\nLive\n\n\nWorkshop slidesOnline sessionOutliers addendumReaction-time toolPooled histogram toolDownload the data\n\n\n\n\n\nWeek 02Inference\n\nLive\n\n\nWorkshop slidesOnline sessionBootstrap toolDownload the data\n\n\n\n\n\nWeek 03Relationships Between Variables\n\nLive\n\n\nWorkshop slidesOnline sessionDownload the data\n\n\n\n\n\nWeek 04Regression I — Fitting the Line\n\nLive\n\n\nWorkshop slidesOnline session\n\n\n\n\n\nWeek 05Regression I — Model Problems & Inference\n\nLive\n\n\nWorkshop slidesOnline sessionQuadratic tool\n\n\n\n\n\nWeek 06Regression II — Multiple Regression\n\nLive\n\n\nWorkshop slidesWorkshop slides (no answers)Online session\n\n\n\nWeek 07\n\nCurriculum Enrichment Week — no session\n\n\n\n\n\nWeek 08Other Models (GLMs)\n\nLive\n\n\nWorkshop slidesWorkshop slides (no answers)\n\n\n\n\n\nWeek 09Causal Analysis and Experiments\n\nLive\n\n\nWorkshop slidesWorkshop slides (no answers)\n\n\n\n\n\nWeek 10Prediction\n\nLive\n\n\nWorkshop slidesWorkshop slides (no answers)Online session\n\n\n\n\n\nWeek 11Time Series\n\nComing soon\n\n\nWorkshop slidesWorkshop slides (no answers)Online session\n\n\n\n\n\nWeek 12Portfolio Presentations\n\nLive\n\n\nPortfolio walkthrough"
+    "text": "Weeks\nWorkshop and online-session slides, published as each week runs.\n\n\n\n\nWeek 01Distributions and Summarising Data\n\nLive\n\n\nWorkshop slidesOnline sessionOutliers addendumReaction-time toolPooled histogram toolDownload the data\n\n\n\n\n\nWeek 02Inference\n\nLive\n\n\nWorkshop slidesOnline sessionBootstrap toolDownload the data\n\n\n\n\n\nWeek 03Relationships Between Variables\n\nLive\n\n\nWorkshop slidesOnline sessionDownload the data\n\n\n\n\n\nWeek 04Regression I — Fitting the Line\n\nLive\n\n\nWorkshop slidesOnline session\n\n\n\n\n\nWeek 05Regression I — Model Problems & Inference\n\nLive\n\n\nWorkshop slidesOnline sessionQuadratic tool\n\n\n\n\n\nWeek 06Regression II — Multiple Regression\n\nLive\n\n\nWorkshop slidesWorkshop slides (no answers)Online session\n\n\n\nWeek 07\n\nCurriculum Enrichment Week — no session\n\n\n\n\n\nWeek 08Other Models (GLMs)\n\nLive\n\n\nWorkshop slidesWorkshop slides (no answers)\n\n\n\n\n\nWeek 09Causal Analysis and Experiments\n\nLive\n\n\nWorkshop slidesWorkshop slides (no answers)\n\n\n\n\n\nWeek 10Prediction\n\nLive\n\n\nWorkshop slidesWorkshop slides (no answers)Online session\n\n\n\n\n\nWeek 11Time Series\n\nLive\n\n\nWorkshop slidesWorkshop slides (no answers)Online session\n\n\n\n\n\nWeek 12Portfolio Presentations\n\nLive\n\n\nPortfolio walkthrough"
   },
   {
     "objectID": "data.html",
@@ -6480,5 +6480,971 @@
     "title": "Prediction",
     "section": "Guest event: Huw Pill at LJMU",
     "text": "Guest event: Huw Pill at LJMU"
+  },
+  {
+    "objectID": "week11-slides.html#section",
+    "href": "week11-slides.html#section",
+    "title": "Time Series Regression",
+    "section": "",
+    "text": "Time series regression\nEvery dataset so far has been a snapshot — many units, one point in time. What changes when it’s one unit, followed through time?"
+  },
+  {
+    "objectID": "week11-slides.html#how-risky-is-microsoft-stock",
+    "href": "week11-slides.html#how-risky-is-microsoft-stock",
+    "title": "Time Series Regression",
+    "section": "How risky is Microsoft stock?",
+    "text": "How risky is Microsoft stock?\n\n\nBusiness question: you’re considering investing in Microsoft stock. How much does it move when the overall market moves — and how would you even estimate that?\n\n\nWe have Microsoft’s share price and the S&P 500 index at the end of every month, from December 1997 to December 2018."
+  },
+  {
+    "objectID": "week11-slides.html#the-naive-answer",
+    "href": "week11-slides.html#the-naive-answer",
+    "title": "Time Series Regression",
+    "section": "The naive answer",
+    "text": "The naive answer\nNaive answer: regress the Microsoft share price directly on the S&P 500 index level. Read off the slope.\n\nWhy it’s not that simple: both series have climbed for two decades. Two things that both trend upward will look related whether or not they actually are — and that’s before we’ve even asked whether “same day” is even the right comparison."
+  },
+  {
+    "objectID": "week11-slides.html#what-we-need",
+    "href": "week11-slides.html#what-we-need",
+    "title": "Time Series Regression",
+    "section": "What we need",
+    "text": "What we need\n\nAn understanding of what makes time series data different from the cross-sections we’ve used all module\nA way to tell a genuine relationship apart from two variables that just happen to drift the same direction\nThe tools to fix it when regression assumptions specific to time series data break down"
+  },
+  {
+    "objectID": "week11-slides.html#whats-special-about-time-series-data",
+    "href": "week11-slides.html#whats-special-about-time-series-data",
+    "title": "Time Series Regression",
+    "section": "What’s special about time series data",
+    "text": "What’s special about time series data"
+  },
+  {
+    "objectID": "week11-slides.html#new-notation-new-opportunities",
+    "href": "week11-slides.html#new-notation-new-opportunities",
+    "title": "Time Series Regression",
+    "section": "New notation, new opportunities",
+    "text": "New notation, new opportunities\n\nTime series data follows one unit across many time periods: \\(y_t,\\ t = 1, 2, \\dots, T\\)\nOrdering matters — this is the key difference from every cross-section this module has used\nNew opportunities: we can ask how \\(y\\) responds to a change in \\(x\\), immediately or with a delay\nNew complications: frequency, gaps, and — the big one — values that aren’t independent of their own past\n\n\nOne thing that hasn’t changed: everything here still uncovers an association, not automatically a causal effect. “Electricity use responds to temperature” is a real physical mechanism, but a regression alone can’t tell us that — it’s the same potential-outcomes/DAG reasoning from Week 9, just applied to a series that happens to be ordered in time."
+  },
+  {
+    "objectID": "week11-slides.html#trend",
+    "href": "week11-slides.html#trend",
+    "title": "Time Series Regression",
+    "section": "Trend",
+    "text": "Trend\n\\[\\Delta y_t = y_t - y_{t-1}\\]\n\nPositive trend: \\(E[\\Delta y_t] &gt; 0\\) on average. Negative trend is the mirror image.\nLinear trend: the change itself is stable on average\n\n\\[E[\\Delta y_t] \\approx \\text{constant over time}\\]"
+  },
+  {
+    "objectID": "week11-slides.html#trend-continued",
+    "href": "week11-slides.html#trend-continued",
+    "title": "Time Series Regression",
+    "section": "Trend (continued)",
+    "text": "Trend (continued)\n\nExponential trend: the relative change is stable on average — common for prices, income, anything that compounds\n\n\\[E\\left[\\frac{\\Delta y_t}{y_{t-1}}\\right] \\approx \\text{constant over time}\\]\n\n\nPlot.plot({\n  width: 620, height: 230,\n  x: {label: \"Date\", type: \"utc\", ticks: \"5 years\", tickFormat: \"%Y\"},\n  y: {label: \"Monthly electricity consumption (Q)\"},\n  marks: [Plot.line(az_trend_chart, {x: \"date\", y: \"Q\", stroke: \"#2d6a4f\"})]\n})\n\n\n\n\n\n\nArizona’s monthly electricity consumption, 2001–2018: a real, visible upward drift as the state’s population and demand grew."
+  },
+  {
+    "objectID": "week11-slides.html#seasonality",
+    "href": "week11-slides.html#seasonality",
+    "title": "Time Series Regression",
+    "section": "Seasonality",
+    "text": "Seasonality\n\nThe expected value changes periodically — by day of week, month, or hour\nCan be linear (constant seasonal gaps) or exponential (constant relative gaps)\nBoth trend and seasonality make time series regression harder than cross-sectional regression\n\n\n\nPlot.plot({\n  width: 620, height: 260,\n  x: {label: \"Month\", domain: az_seasonal_chart.map(d =&gt; d.label)},\n  y: {label: \"Avg. consumption (Q)\"},\n  marks: [Plot.barY(az_seasonal_chart, {x: \"label\", y: \"avg\", fill: \"#5b7fbd\"}), Plot.ruleY([0])]\n})\n\n\n\n\n\n\nSame data, averaged by calendar month: a clear summer peak — air conditioning — with a smaller winter uptick too."
+  },
+  {
+    "objectID": "week11-slides.html#stationarity",
+    "href": "week11-slides.html#stationarity",
+    "title": "Time Series Regression",
+    "section": "Stationarity",
+    "text": "Stationarity\nA stationary time series has the same expected value and distribution at every point in time. Stability, full stop.\n\nNon-stationary series break this in one of three ways:\n\nHas a trend\nHas seasonality\nHas an unstable, ever-widening spread — a random walk\n\n\n\n\n{\n  const opts = {x: {type: \"utc\", ticks: \"5 years\", tickFormat: \"%Y\", label: null}};\n  const q = Plot.plot({...opts, width: 300, height: 180, y: {label: \"Q (level)\"},\n    marks: [Plot.line(az_stationarity_chart, {x: \"date\", y: \"Q\", stroke: \"#c0392b\"})]});\n  const dq = Plot.plot({...opts, width: 300, height: 180, y: {label: \"ΔlnQ\"},\n    marks: [Plot.ruleY([0]), Plot.line(az_stationarity_chart, {x: \"date\", y: \"dlnQ\", stroke: \"#2d6a4f\"})]});\n  return html`&lt;div style=\"display:flex;gap:10px;justify-content:center;\"&gt;${q}${dq}&lt;/div&gt;`\n}\n\n\n\n\n\n\nSame series, two forms: raw consumption (red) trends and swings with the season — non-stationary. Its log-difference (green) hovers around a stable mean instead — stationary. We’ll see exactly how to get from one to the other shortly."
+  },
+  {
+    "objectID": "week11-slides.html#random-walk",
+    "href": "week11-slides.html#random-walk",
+    "title": "Time Series Regression",
+    "section": "Random walk",
+    "text": "Random walk\n\\[y_t = y_{t-1} + e_t\\]\n\nToday’s value is yesterday’s value, plus a completely random, unpredictable shock\nWhatever happened last period doesn’t influence the size of today’s shock — but \\(y_t\\) still carries forward everything that came before\nThe spread of possible values grows the further out you go — impossible to predict beyond a drift"
+  },
+  {
+    "objectID": "week11-slides.html#five-simulated-random-walks",
+    "href": "week11-slides.html#five-simulated-random-walks",
+    "title": "Time Series Regression",
+    "section": "Five simulated random walks",
+    "text": "Five simulated random walks\n\nPlot.plot({\n  width: 700, height: 420,\n  x: {label: \"Time period\"}, y: {label: \"Value of the simulated variable\"},\n  marks: [\n    Plot.line(random_walks, {x: \"t\", y: \"value\", stroke: \"series\"}),\n  ],\n  color: {legend: true}\n})\n\n\n\n\n\n\n\nSame random process, five runs, all starting from the same value. Each wanders further from zero as time passes — no reverting, no stable average. Many real business variables (stock prices, market indices) are well approximated by a random walk."
+  },
+  {
+    "objectID": "week11-slides.html#task-simulate-a-random-walk-yourself",
+    "href": "week11-slides.html#task-simulate-a-random-walk-yourself",
+    "title": "Time Series Regression",
+    "section": "Task — simulate a random walk yourself",
+    "text": "Task — simulate a random walk yourself\n\nOpen the Colab notebook. Using numpy, generate 100 random shocks (np.random.normal), turn them into a random walk with np.cumsum, and plot it with matplotlib. Then generate a second series that’s just the raw shocks, unsummed, and plot that alongside it. What’s different about the two? No further syntax hints."
+  },
+  {
+    "objectID": "week11-slides.html#what-you-should-have-found",
+    "href": "week11-slides.html#what-you-should-have-found",
+    "title": "Time Series Regression",
+    "section": "What you should have found",
+    "text": "What you should have found\nshocks = np.random.normal(0, 1, 100)   # the raw, unsummed shocks\nwalk = np.cumsum(shocks)                # the random walk built from them\nplt.plot(shocks, label=\"Raw shocks\"); plt.plot(walk, label=\"Random walk\")\nplt.axhline(0, color=\"grey\", linewidth=0.8); plt.legend(); plt.show()\n\nPlot.plot({\n  width: 640, height: 370,\n  x: {label: \"Time period\"}, y: {label: \"Value\"},\n  marks: [\n    Plot.ruleY([0]),\n    Plot.line(white_noise, {x: \"t\", y: \"value\", stroke: \"#c0392b\"}),\n    Plot.line(task_walk_data, {x: \"t\", y: \"value\", stroke: \"#2d6a4f\"}),\n    Plot.text([{t: 95, value: white_noise[white_noise.length-1].value}], {x: \"t\", y: \"value\", text: () =&gt; \"Raw shocks\", dy: 12, fill: \"#c0392b\", fontSize: 10}),\n    Plot.text([{t: 95, value: task_walk_data[task_walk_data.length-1].value}], {x: \"t\", y: \"value\", text: () =&gt; \"Random walk\", dy: -10, fill: \"#2d6a4f\", fontSize: 10}),\n  ]\n})\n\n\n\n\n\n\n\nSame shocks, two views: red is stationary, its cumulative sum (green) is non-stationary — never reverts."
+  },
+  {
+    "objectID": "week11-slides.html#case-study-microsoft-and-the-sp-500",
+    "href": "week11-slides.html#case-study-microsoft-and-the-sp-500",
+    "title": "Time Series Regression",
+    "section": "Case study: Microsoft and the S&P 500",
+    "text": "Case study: Microsoft and the S&P 500"
+  },
+  {
+    "objectID": "week11-slides.html#the-trap-of-levels",
+    "href": "week11-slides.html#the-trap-of-levels",
+    "title": "Time Series Regression",
+    "section": "The trap of levels",
+    "text": "The trap of levels\n\n{\n  const opts = {x: {type: \"utc\", ticks: \"5 years\", tickFormat: \"%Y\", label: \"Date\"}};\n  const msft = Plot.plot({...opts, width: 340, height: 460, y: {label: \"Microsoft price (US$)\"},\n    marks: [Plot.line(levels_data, {x: \"date\", y: \"p_MSFT\", stroke: \"#2d6a4f\"})]});\n  const sp500 = Plot.plot({...opts, width: 340, height: 460, y: {label: \"S&P 500 index\"},\n    marks: [Plot.line(levels_data, {x: \"date\", y: \"p_SP500\", stroke: \"#5b7fbd\"})]});\n  return html`&lt;div style=\"display:flex;gap:16px;justify-content:center;\"&gt;${msft}${sp500}&lt;/div&gt;`\n}\n\n\n\n\n\n\nMicrosoft’s share price and the S&P 500 index, 1998–2018 — both climbing for two decades (on very different scales, so each gets its own axis). Exactly the shape that makes a naive levels-on-levels regression dangerous."
+  },
+  {
+    "objectID": "week11-slides.html#time-series-regression-same-notation",
+    "href": "week11-slides.html#time-series-regression-same-notation",
+    "title": "Time Series Regression",
+    "section": "Time series regression, same notation",
+    "text": "Time series regression, same notation\n\nRegression on time series data is defined and estimated exactly the same way as any other regression\nWe just add one thing: a time index, on both \\(y_t\\) and \\(x_t\\)\nThat index reminds us the data is ordered in time — and matters later, once we start adding other time periods to the regression\n\n\\[y_t^E = \\alpha + \\beta x_t\\]"
+  },
+  {
+    "objectID": "week11-slides.html#regression-in-differences",
+    "href": "week11-slides.html#regression-in-differences",
+    "title": "Time Series Regression",
+    "section": "Regression in differences",
+    "text": "Regression in differences\n\nInstead of the level of \\(y\\) and the level of \\(x\\), we can regress the change in \\(y\\) on the change in \\(x\\)\nA change in a variable is a first difference — the difference between time \\(t\\) and the previous period, \\(t-1\\)\n\n\\[\\Delta y_t = y_t - y_{t-1}\\]\n\\[\\Delta y_t^E = \\alpha + \\beta \\Delta x_t\\]\n\n\\(\\alpha\\) is the average change in \\(y\\) when \\(x\\) doesn’t change at all. \\(\\beta\\) shows how much more \\(y\\) is expected to change when \\(x\\) changes by one more unit — “more” matters here, because \\(y\\) was already expected to change by \\(\\alpha\\) even with \\(x\\) standing still."
+  },
+  {
+    "objectID": "week11-slides.html#what-the-naive-regression-says",
+    "href": "week11-slides.html#what-the-naive-regression-says",
+    "title": "Time Series Regression",
+    "section": "What the naive regression says",
+    "text": "What the naive regression says\n\nnaive = smf.ols(\"p_MSFT ~ p_SP500\", data=df).fit(cov_type=\"HC1\")\n\n\nhtml`&lt;div style=\"text-align:center;padding-top:10px;font-size:1.2em;\"&gt;Slope &lt;b&gt;${naive_slope}&lt;/b&gt; &nbsp;&nbsp; R² &lt;b&gt;${naive_r2}&lt;/b&gt;&lt;/div&gt;`\n\n\n\n\n\n\n\nAn R² of  looks impressive. But both prices climbed for twenty years, so almost anything that also climbed would fit well. The slope is dollars of Microsoft per index point, which isn’t a quantity any investor uses. We need series that don’t trend."
+  },
+  {
+    "objectID": "week11-slides.html#from-levels-to-returns",
+    "href": "week11-slides.html#from-levels-to-returns",
+    "title": "Time Series Regression",
+    "section": "From levels to returns",
+    "text": "From levels to returns\n\nPortfolio managers think in monthly returns, not price levels — so that’s the natural unit here too\nTake the closing price on the last trading day of each month\nCompute the percent change month to month\n\n\\[pctchange(y_t) = 100 \\times \\frac{y_t - y_{t-1}}{y_{t-1}}\\]"
+  },
+  {
+    "objectID": "week11-slides.html#monthly-returns-both-series",
+    "href": "week11-slides.html#monthly-returns-both-series",
+    "title": "Time Series Regression",
+    "section": "Monthly returns, both series",
+    "text": "Monthly returns, both series\nSame two series as the last slide — Microsoft’s monthly return and the S&P 500’s — now converted from price levels into percent change, month over month:\n\nPlot.plot({\n  width: 700, height: 400,\n  x: {label: \"Date\", type: \"utc\", ticks: \"5 years\", tickFormat: \"%Y\"},\n  y: {label: \"Monthly return (%)\"},\n  color: {legend: true, domain: [\"Microsoft\", \"S&P 500\"], range: [\"#2d6a4f\", \"#5b7fbd\"]},\n  marks: [\n    Plot.ruleY([0]),\n    Plot.line(returns_data, {x: \"date\", y: \"pct_msft\", stroke: () =&gt; \"Microsoft\"}),\n    Plot.line(returns_data, {x: \"date\", y: \"pct_sp500\", stroke: () =&gt; \"S&P 500\"}),\n  ]\n})\n\n\n\n\n\n\nBoth series now hover around a stable average — this is what a stationary series looks like."
+  },
+  {
+    "objectID": "week11-slides.html#the-real-regression",
+    "href": "week11-slides.html#the-real-regression",
+    "title": "Time Series Regression",
+    "section": "The real regression",
+    "text": "The real regression\nimport statsmodels.formula.api as smf\n\nstock_model = smf.ols(\"pct_msft ~ pct_sp500\", data=df).fit(cov_type=\"HC1\")\n\nhtml`&lt;pre style=\"font-family:'SF Mono','Menlo',monospace;font-size:0.52em;line-height:1.35;\n                  background:#f6f6f8;border:1px solid #e0e0e6;border-radius:6px;\n                  padding:8px 14px;overflow-x:auto;white-space:pre;\"&gt;${stock_summary_text}&lt;/pre&gt;`"
+  },
+  {
+    "objectID": "week11-slides.html#reading-the-result",
+    "href": "week11-slides.html#reading-the-result",
+    "title": "Time Series Regression",
+    "section": "Reading the result",
+    "text": "Reading the result\n\n{\n  return html`&lt;div style=\"text-align:center;padding-top:10px;\"&gt;\n    &lt;div style=\"font-size:1.3em;\"&gt;&lt;b&gt;${stock_beta}&lt;/b&gt; — when the S&P 500 moves 1% in a month, Microsoft moves &lt;b&gt;${stock_beta}%&lt;/b&gt; on average&lt;/div&gt;\n    &lt;div style=\"font-size:1em;color:#666;padding-top:10px;\"&gt;α = ${stock_alpha}, R² = ${stock_r2}, N = ${stock_n} months&lt;/div&gt;\n  &lt;/div&gt;`\n}\n\n\n\n\n\n\n\nThis is Microsoft’s beta, the measure finance uses for how risky a stock is relative to the market. The R² falls from  (levels) to  (returns): most of the levels fit was the shared trend."
+  },
+  {
+    "objectID": "week11-slides.html#scatter-and-regression-line",
+    "href": "week11-slides.html#scatter-and-regression-line",
+    "title": "Time Series Regression",
+    "section": "Scatter and regression line",
+    "text": "Scatter and regression line\n\nPlot.plot({\n  width: 560, height: 580,\n  x: {label: \"S&P 500 monthly return (%)\"}, y: {label: \"Microsoft monthly return (%)\"},\n  marks: [\n    Plot.dot(scatter_data, {x: \"pct_sp500\", y: \"pct_msft\", fill: \"#5b7fbd\", fillOpacity: 0.5, r: 3}),\n    Plot.linearRegressionY(scatter_data, {x: \"pct_sp500\", y: \"pct_msft\", stroke: \"#2d6a4f\"}),\n  ]\n})"
+  },
+  {
+    "objectID": "week11-slides.html#spurious-regression-and-fixing-it",
+    "href": "week11-slides.html#spurious-regression-and-fixing-it",
+    "title": "Time Series Regression",
+    "section": "Spurious regression, and fixing it",
+    "text": "Spurious regression, and fixing it"
+  },
+  {
+    "objectID": "week11-slides.html#when-correlation-is-just-two-trends",
+    "href": "week11-slides.html#when-correlation-is-just-two-trends",
+    "title": "Time Series Regression",
+    "section": "When correlation is just two trends",
+    "text": "When correlation is just two trends\n\nCottage cheese consumption per person and the US violent crime rate correlate at r =  over 1990–2021 (Tyler Vigen, Spurious Correlations). Neither causes the other — both simply drifted downward over the same three decades.\n\n\n\n{\n  const opts = {x: {label: \"Year\", tickFormat: d =&gt; String(d)}};\n  const cheese = Plot.plot({...opts, width: 340, height: 280, y: {label: \"Cottage cheese (lbs/person)\"},\n    marks: [Plot.line(cheese_crime_chart, {x: \"year\", y: \"cheese\", stroke: \"#2d6a4f\"})]});\n  const crime = Plot.plot({...opts, width: 340, height: 280, y: {label: \"Violent crime (per 100,000)\"},\n    marks: [Plot.line(cheese_crime_chart, {x: \"year\", y: \"crime\", stroke: \"#c0392b\"})]});\n  return html`&lt;div style=\"display:flex;gap:16px;justify-content:center;\"&gt;${cheese}${crime}&lt;/div&gt;`\n}\n\n\n\n\n\n\n\n\nTrend and seasonality act like confounders — omitted variables that create an association where none exists. The regression can’t tell the difference between “these move together because they’re related” and “these move together because they’re both just declining over the same thirty years.”"
+  },
+  {
+    "objectID": "week11-slides.html#the-fix-differencing",
+    "href": "week11-slides.html#the-fix-differencing",
+    "title": "Time Series Regression",
+    "section": "The fix: differencing",
+    "text": "The fix: differencing\n\nReplace variables in the regression with their first differences — this removes the trend and is often enough to make a series stationary\nSame idea in relative terms: percent changes, or their close approximation, log differences\n\n\\[\\Delta y_t^E = \\alpha + \\beta \\Delta x_t\\]\n\n\\(\\alpha\\): how much \\(y\\) changes on average when \\(x\\) doesn’t change. \\(\\beta\\): how much more \\(y\\) changes when \\(x\\) changes by one more unit — additional to \\(\\alpha\\), not instead of it."
+  },
+  {
+    "objectID": "week11-slides.html#the-fix-seasonal-dummies",
+    "href": "week11-slides.html#the-fix-seasonal-dummies",
+    "title": "Time Series Regression",
+    "section": "The fix: seasonal dummies",
+    "text": "The fix: seasonal dummies\n\nDifferencing handles trend. Seasonality needs its own fix — include a dummy for each season (month, day of week, whatever the cycle is)\n\n\\[y_t^E = \\alpha + \\beta x_t + \\delta_{Jan} + \\delta_{Feb} + \\dots + \\delta_{Nov}\\]\n\nOne category held out as reference, exactly like any other categorical variable since Week 6"
+  },
+  {
+    "objectID": "week11-slides.html#the-data-arizona-electricity",
+    "href": "week11-slides.html#the-data-arizona-electricity",
+    "title": "Time Series Regression",
+    "section": "The data: Arizona electricity",
+    "text": "The data: Arizona electricity\n\nQ: monthly residential electricity consumption in Arizona, in millions of kWh\nFebruary 2001 to March 2018 — 206 months, one row per month"
+  },
+  {
+    "objectID": "week11-slides.html#task-absolute-vs.-relative-differences",
+    "href": "week11-slides.html#task-absolute-vs.-relative-differences",
+    "title": "Time Series Regression",
+    "section": "Task — absolute vs. relative differences",
+    "text": "Task — absolute vs. relative differences\n\nBusiness question: which transformation actually stabilises a time series — and does it matter which one you pick?\nUsing the Arizona electricity data, compute both .diff() (absolute) and .pct_change() (relative, ×100) on Q, the monthly consumption. Plot the two transformed series against the raw levels. Does either look more stable? No further syntax hints."
+  },
+  {
+    "objectID": "week11-slides.html#what-you-should-have-found-1",
+    "href": "week11-slides.html#what-you-should-have-found-1",
+    "title": "Time Series Regression",
+    "section": "What you should have found",
+    "text": "What you should have found\n\nhtml`&lt;pre style=\"font-family:'SF Mono','Menlo',monospace;font-size:0.5em;line-height:1.3;\n                  background:#f6f6f8;border:1px solid #e0e0e6;border-radius:6px;\n                  padding:6px 12px;overflow-x:auto;white-space:pre;\"&gt;${task_diff_output_text}&lt;/pre&gt;`\n\n\n\n\n\n\n\n\n{\n  const opts = {x: {type: \"utc\", ticks: \"5 years\", tickFormat: \"%Y\", label: null}};\n  const raw = Plot.plot({...opts, width: 220, height: 150, y: {label: \"Q (levels)\"},\n    marks: [Plot.line(az_diff_chart, {x: \"date\", y: \"Q\", stroke: \"#5b7fbd\"})]});\n  const abs = Plot.plot({...opts, width: 220, height: 150, y: {label: \"Abs. difference\"},\n    marks: [Plot.ruleY([0]), Plot.line(az_diff_chart, {x: \"date\", y: \"abs_diff\", stroke: \"#2d6a4f\"})]});\n  const pct = Plot.plot({...opts, width: 220, height: 150, y: {label: \"% difference\"},\n    marks: [Plot.ruleY([0]), Plot.line(az_diff_chart, {x: \"date\", y: \"pct_diff\", stroke: \"#c0392b\"})]});\n  return html`&lt;div style=\"display:flex;gap:10px;justify-content:center;\"&gt;${raw}${abs}${pct}&lt;/div&gt;`\n}\n\n\n\n\n\n\n\n\nBoth transformations remove the trend — you can see it directly: the raw level climbs steadily, both differenced versions hover around zero instead. The choice between them is usually about interpretation (units vs. percent), not which one “works.” Gabor’s own case study found the difference between percent and log changes was negligible here too.\n\n\nWhat’s left is seasonality: the monthly change still repeats every year (its correlation with the change twelve months earlier is ). Differencing doesn’t remove that. Month dummies do, as the case study below shows."
+  },
+  {
+    "objectID": "week11-slides.html#testing-for-a-random-walk-formally",
+    "href": "week11-slides.html#testing-for-a-random-walk-formally",
+    "title": "Time Series Regression",
+    "section": "Testing for a random walk, formally",
+    "text": "Testing for a random walk, formally"
+  },
+  {
+    "objectID": "week11-slides.html#is-it-really-a-random-walk",
+    "href": "week11-slides.html#is-it-really-a-random-walk",
+    "title": "Time Series Regression",
+    "section": "Is it really a random walk?",
+    "text": "Is it really a random walk?\n\nWe’ve drawn random walks and eyeballed the Microsoft chart — but how do we actually know, rather than guess?\nUnit root test: fit \\(y_t = \\alpha + \\rho y_{t-1} + e_t\\), and test whether \\(\\rho = 1\\)\n\\(\\rho = 1\\) is a unit root — the series is a random walk, its spread growing forever. \\(\\rho &lt; 1\\) means it reverts to a stable mean — stationary, or close to it\n\n\n\\(H_0: \\rho = 1\\) (unit root, random walk) vs. \\(H_1: \\rho &lt; 1\\) (stationary). We want to reject \\(H_0\\) before trusting a levels regression on that series.\n\n\nstatsmodels runs this as the Augmented Dickey-Fuller test — Gabor & Kézdi’s own textbook uses a close relative, the Phillips-Perron test, built on exactly the regression above. Same question, same hypotheses; a large p-value means we can’t reject a unit root either way.\n\nfrom statsmodels.tsa.stattools import adfuller\n\nstat, pvalue, used_lag, nobs, crit_values, icbest = adfuller(df[\"p_MSFT\"], autolag=\"AIC\")"
+  },
+  {
+    "objectID": "week11-slides.html#testing-microsofts-stock-price",
+    "href": "week11-slides.html#testing-microsofts-stock-price",
+    "title": "Time Series Regression",
+    "section": "Testing Microsoft’s stock price",
+    "text": "Testing Microsoft’s stock price\n\nfor col in [\"p_MSFT\", \"pct_msft\"]:\n    stat, pvalue, *_ = adfuller(df[col].dropna(), autolag=\"AIC\")\n    print(col, round(stat, 2), round(pvalue, 4))\n\n\n{\n  return html`&lt;table style=\"margin:16px auto 0;font-family:sans-serif;font-size:1.1em;border-collapse:collapse;\"&gt;\n    &lt;tr style=\"border-bottom:2px solid #1a1a2e;\"&gt;&lt;th style=\"padding:6px 24px;\"&gt;Series&lt;/th&gt;&lt;th style=\"padding:6px 24px;\"&gt;ADF statistic&lt;/th&gt;&lt;th style=\"padding:6px 24px;\"&gt;p-value&lt;/th&gt;&lt;/tr&gt;\n    ${unit_root_rows.map(d =&gt; `&lt;tr style=\"border-bottom:1px solid #ddd;\"&gt;&lt;td style=\"padding:5px 24px;\"&gt;${d.label}&lt;/td&gt;&lt;td style=\"padding:5px 24px;text-align:center;\"&gt;${d.stat}&lt;/td&gt;&lt;td style=\"padding:5px 24px;text-align:center;font-weight:700;\"&gt;${d.pvalue.toFixed(4)}&lt;/td&gt;&lt;/tr&gt;`).join('')}\n  &lt;/table&gt;`\n}\n\n\n\n\n\n\n\nThe price level has a p-value of essentially 1 — nowhere close to rejecting a unit root, exactly consistent with a random walk. The monthly return has a p-value of 0.000 — comfortably rejects it, confirming what “returns look stationary” already suggested by eye."
+  },
+  {
+    "objectID": "week11-slides.html#task-test-it-yourself",
+    "href": "week11-slides.html#task-test-it-yourself",
+    "title": "Time Series Regression",
+    "section": "Task — test it yourself",
+    "text": "Task — test it yourself\n\nUsing the Arizona electricity data, run adfuller() on Q (the raw monthly consumption level) and on dlnQ (its log-difference — the same transformation from a couple of slides ago). What does each test tell you? No further syntax hints."
+  },
+  {
+    "objectID": "week11-slides.html#what-you-should-have-found-2",
+    "href": "week11-slides.html#what-you-should-have-found-2",
+    "title": "Time Series Regression",
+    "section": "What you should have found",
+    "text": "What you should have found\n\n{\n  return html`&lt;table style=\"margin:16px auto 0;font-family:sans-serif;font-size:1.1em;border-collapse:collapse;\"&gt;\n    &lt;tr style=\"border-bottom:2px solid #1a1a2e;\"&gt;&lt;th style=\"padding:6px 24px;\"&gt;Series&lt;/th&gt;&lt;th style=\"padding:6px 24px;\"&gt;ADF statistic&lt;/th&gt;&lt;th style=\"padding:6px 24px;\"&gt;p-value&lt;/th&gt;&lt;/tr&gt;\n    ${unit_root_task_rows.map(d =&gt; `&lt;tr style=\"border-bottom:1px solid #ddd;\"&gt;&lt;td style=\"padding:5px 24px;\"&gt;${d.label}&lt;/td&gt;&lt;td style=\"padding:5px 24px;text-align:center;\"&gt;${d.stat}&lt;/td&gt;&lt;td style=\"padding:5px 24px;text-align:center;font-weight:700;\"&gt;${d.pvalue.toFixed(4)}&lt;/td&gt;&lt;/tr&gt;`).join('')}\n  &lt;/table&gt;`\n}\n\n\n\n\n\n\n\nQ can’t reject a unit root at conventional significance (p ≈ 0.25) — consistent with the trend and seasonality we already saw in it. dlnQ rejects it overwhelmingly (p ≈ 0.000) — confirming that the differencing a moment ago genuinely produced a stationary series, not just a tidier-looking one."
+  },
+  {
+    "objectID": "week11-slides.html#practical-implications",
+    "href": "week11-slides.html#practical-implications",
+    "title": "Time Series Regression",
+    "section": "Practical implications",
+    "text": "Practical implications\nGábor & Kézdi’s own checklist — the thing we’ve actually just done, start to finish:\n\nCheck if your variable is stationary — visualise it, and run a unit-root test\nIf it’s trending, or a random walk — take differences, or percent/log changes (rarely, difference twice if one pass still has a unit root)\nIf it’s seasonal — include seasonal dummies\n\n\nWith that confirmed, on to the next way a time series regression can go wrong: serial correlation."
+  },
+  {
+    "objectID": "week11-slides.html#serial-correlation",
+    "href": "week11-slides.html#serial-correlation",
+    "title": "Time Series Regression",
+    "section": "Serial correlation",
+    "text": "Serial correlation"
+  },
+  {
+    "objectID": "week11-slides.html#correlated-with-its-own-past",
+    "href": "week11-slides.html#correlated-with-its-own-past",
+    "title": "Time Series Regression",
+    "section": "Correlated with its own past",
+    "text": "Correlated with its own past\n\\[\\rho_1 = Corr[y_t, y_{t-1}]\\]\n\nSerial correlation: a variable correlated with its own lagged values\n\\(\\rho_1 = 0\\) means no serial correlation — “white noise,” order doesn’t matter, just like cross-sectional data\nPositive serial correlation: if \\(y_t\\) is above average, \\(y_{t+1}\\) is more likely to be above average too"
+  },
+  {
+    "objectID": "week11-slides.html#two-simulated-series",
+    "href": "week11-slides.html#two-simulated-series",
+    "title": "Time Series Regression",
+    "section": "Two simulated series",
+    "text": "Two simulated series\n\n{\n  const opts = {x: {label: \"Time period\"}, y: {label: \"Value\", domain: [-4, 4]}};\n  const high = Plot.plot({...opts, width: 340, height: 360,\n    marks: [Plot.ruleY([0]), Plot.line(serial_corr_rho08, {x: \"t\", y: \"value\", stroke: \"#2d6a4f\"})]});\n  const none = Plot.plot({...opts, width: 340, height: 360,\n    marks: [Plot.ruleY([0]), Plot.line(serial_corr_rho0, {x: \"t\", y: \"value\", stroke: \"#c0392b\"})]});\n  return html`&lt;div&gt;\n    &lt;div style=\"display:flex;gap:16px;justify-content:center;\"&gt;\n      &lt;div style=\"text-align:center;\"&gt;&lt;div style=\"font-family:sans-serif;font-weight:700;\"&gt;ρ = 0.8&lt;/div&gt;${high}&lt;/div&gt;\n      &lt;div style=\"text-align:center;\"&gt;&lt;div style=\"font-family:sans-serif;font-weight:700;\"&gt;ρ = 0&lt;/div&gt;${none}&lt;/div&gt;\n    &lt;/div&gt;\n  &lt;/div&gt;`\n}\n\n\n\n\n\n\n\nSame scale, same length, same kind of random shock each period. The left series tends to stay on whichever side of zero it’s already on — long runs above, long runs below. The right series has no memory of its own past at all: it crosses zero constantly, with no persistence."
+  },
+  {
+    "objectID": "week11-slides.html#why-this-breaks-the-standard-errors",
+    "href": "week11-slides.html#why-this-breaks-the-standard-errors",
+    "title": "Time Series Regression",
+    "section": "Why this breaks the standard errors",
+    "text": "Why this breaks the standard errors\n\nSerial correlation doesn’t bias the coefficient — but it makes the usual standard errors wrong, often badly so\nEven heteroskedasticity-robust SEs (the HC1 we’ve used since Week 5) don’t fix this — a different problem needs a different tool\n\n\nTwo fixes:\n\nNewey-West standard errors — built to handle serial correlation directly (and heteroskedasticity too), needs a choice of how many lags to account for. In statsmodels, this is cov_type=\"HAC\" (Heteroskedasticity- and Autocorrelation-Consistent) with cov_kwds={\"maxlags\": ...} — “HAC” is the library’s name for the Newey-West family, not a different thing.\nInclude a lagged dependent variable in the regression itself — usually one lag is enough"
+  },
+  {
+    "objectID": "week11-slides.html#case-study-electricity-and-temperature",
+    "href": "week11-slides.html#case-study-electricity-and-temperature",
+    "title": "Time Series Regression",
+    "section": "Case study: electricity and temperature",
+    "text": "Case study: electricity and temperature\n\nMonthly residential electricity use in Arizona, and temperature measured as cooling degree days and heating degree days, 2001–2018\nBusiness question: how much does electricity demand change when temperature changes?\nBoth are in changes (log change in consumption, change in degree days). We fit it twice: without and with month dummies\n\n\n# cov_type=\"HAC\" is Newey-West standard errors; maxlags is how many lags to allow for\nsmf.ols(\"dlnQ ~ dCD + dHD\", data=df).fit(cov_type=\"HAC\", cov_kwds={\"maxlags\": 12})\nsmf.ols(\"dlnQ ~ dCD + dHD + C(month)\", data=df).fit(cov_type=\"HAC\", cov_kwds={\"maxlags\": 12})\n\n\nhtml`&lt;table style=\"margin:10px auto 0;font-family:sans-serif;font-size:0.95em;border-collapse:collapse;\"&gt;\n  &lt;tr style=\"border-bottom:2px solid #1a1a2e;\"&gt;&lt;th style=\"padding:5px 18px;\"&gt;&lt;/th&gt;&lt;th style=\"padding:5px 18px;\" colspan=\"2\"&gt;Without month dummies&lt;/th&gt;&lt;th style=\"padding:5px 18px;\" colspan=\"2\"&gt;With month dummies&lt;/th&gt;&lt;/tr&gt;\n  ${month_compare_rows.map(d =&gt; `&lt;tr style=\"border-bottom:1px solid #ddd;\"&gt;&lt;td style=\"padding:4px 18px;\"&gt;${d.variable}&lt;/td&gt;&lt;td style=\"padding:4px 12px;text-align:center;\"&gt;${d.without}&lt;/td&gt;&lt;td style=\"padding:4px 12px;text-align:center;color:#555;\"&gt;${d.without_se}&lt;/td&gt;&lt;td style=\"padding:4px 12px;text-align:center;font-weight:700;\"&gt;${d.with}&lt;/td&gt;&lt;td style=\"padding:4px 12px;text-align:center;color:#555;\"&gt;${d.with_se}&lt;/td&gt;&lt;/tr&gt;`).join('')}\n&lt;/table&gt;`\n\n\n\n\n\n\n\nThe season drives both temperature and electricity use (air conditioning in summer, holidays in December), so without month dummies the temperature coefficients pick up part of the season and come out about twice as large. With them, one more cooling degree day in a month goes with about 1.7% more electricity use. This matches the textbook’s own result."
+  },
+  {
+    "objectID": "week11-slides.html#comparing-standard-errors-for-real",
+    "href": "week11-slides.html#comparing-standard-errors-for-real",
+    "title": "Time Series Regression",
+    "section": "Comparing standard errors, for real",
+    "text": "Comparing standard errors, for real\n\n{\n  return html`&lt;table style=\"margin:16px auto 0;font-family:sans-serif;font-size:0.85em;border-collapse:collapse;\"&gt;\n    &lt;tr style=\"border-bottom:2px solid #1a1a2e;\"&gt;&lt;th style=\"padding:5px 14px;\"&gt;Variable&lt;/th&gt;&lt;th style=\"padding:5px 14px;\" colspan=\"2\"&gt;Simple SE&lt;/th&gt;&lt;th style=\"padding:5px 14px;\" colspan=\"2\"&gt;Newey-West&lt;/th&gt;&lt;th style=\"padding:5px 14px;\" colspan=\"2\"&gt;Lagged DV&lt;/th&gt;&lt;/tr&gt;\n    ${se_compare_rows.map(d =&gt; `&lt;tr style=\"border-bottom:1px solid #ddd;\"&gt;\n      &lt;td style=\"padding:4px 14px;\"&gt;${d.variable}&lt;/td&gt;\n      &lt;td style=\"padding:4px 14px;text-align:center;\"&gt;${d.simple}&lt;/td&gt;&lt;td style=\"padding:4px 14px;text-align:center;color:#555;\"&gt;${d.simple_se}&lt;/td&gt;\n      &lt;td style=\"padding:4px 14px;text-align:center;\"&gt;${d.nw}&lt;/td&gt;&lt;td style=\"padding:4px 14px;text-align:center;color:#555;\"&gt;${d.nw_se}&lt;/td&gt;\n      &lt;td style=\"padding:4px 14px;text-align:center;\"&gt;${d.lagdv}&lt;/td&gt;&lt;td style=\"padding:4px 14px;text-align:center;color:#555;\"&gt;${d.lagdv_se}&lt;/td&gt;\n    &lt;/tr&gt;`).join('')}\n  &lt;/table&gt;`\n}\n\n\n\n\n\n\n\nAll three include month dummies; N =  months. The three approaches agree closely here, a sign that the serial correlation left in this series isn’t severe. That’s worth checking, not assuming."
+  },
+  {
+    "objectID": "week11-slides.html#lags-of-x",
+    "href": "week11-slides.html#lags-of-x",
+    "title": "Time Series Regression",
+    "section": "Lags of x",
+    "text": "Lags of x"
+  },
+  {
+    "objectID": "week11-slides.html#when-effects-take-time-to-arrive",
+    "href": "week11-slides.html#when-effects-take-time-to-arrive",
+    "title": "Time Series Regression",
+    "section": "When effects take time to arrive",
+    "text": "When effects take time to arrive\n\nA lagged association: \\(x\\) affects \\(y\\) not immediately, but one or more periods later\nUseful whenever there’s a real-world delay — people don’t necessarily change behaviour the moment conditions change\n\n\\[\\Delta y_t^E = \\alpha + \\beta_0 \\Delta x_t + \\beta_1 \\Delta x_{t-1} + \\beta_2 \\Delta x_{t-2}\\]\n\\(\\beta_0\\): same-period effect. \\(\\beta_1\\): how much more \\(y\\) changes next period after \\(x\\) moved, holding \\(x\\) fixed elsewhere. The cumulative effect is \\(\\beta_0 + \\beta_1 + \\beta_2\\)."
+  },
+  {
+    "objectID": "week11-slides.html#real-lagged-effects-on-real-data",
+    "href": "week11-slides.html#real-lagged-effects-on-real-data",
+    "title": "Time Series Regression",
+    "section": "Real lagged effects, on real data",
+    "text": "Real lagged effects, on real data\n\n{\n  return html`&lt;table style=\"margin:16px auto 0;font-family:sans-serif;font-size:1em;border-collapse:collapse;\"&gt;\n    &lt;tr style=\"border-bottom:2px solid #1a1a2e;\"&gt;&lt;th style=\"padding:6px 22px;\"&gt;Timing&lt;/th&gt;&lt;th style=\"padding:6px 22px;\"&gt;ΔCD&lt;/th&gt;&lt;th style=\"padding:6px 22px;\"&gt;ΔHD&lt;/th&gt;&lt;/tr&gt;\n    ${lag_rows.map(d =&gt; `&lt;tr style=\"border-bottom:1px solid #ddd;\"&gt;&lt;td style=\"padding:5px 22px;\"&gt;${d.lag}&lt;/td&gt;&lt;td style=\"padding:5px 22px;text-align:center;\"&gt;${d.cd}&lt;/td&gt;&lt;td style=\"padding:5px 22px;text-align:center;\"&gt;${d.hd}&lt;/td&gt;&lt;/tr&gt;`).join('')}\n  &lt;/table&gt;`\n}\n\n\n\n\n\n\n\ndf[\"dCD_lag1\"] = df[\"dCD\"].shift(1)   # and the same for lag 2, and for dHD\nmodel_lags = smf.ols(\"dlnQ ~ dCD + dCD_lag1 + dCD_lag2 + dHD + dHD_lag1 + dHD_lag2 + C(month)\",\n                     data=df).fit(cov_type=\"HC1\")\n\n\nWith month dummies, the cumulative effect of ΔCD across the three months is . Part of the effect arrives a month later: people don’t fully adjust their electricity use the moment the weather changes."
+  },
+  {
+    "objectID": "week11-slides.html#back-to-the-question",
+    "href": "week11-slides.html#back-to-the-question",
+    "title": "Time Series Regression",
+    "section": "Back to the question",
+    "text": "Back to the question"
+  },
+  {
+    "objectID": "week11-slides.html#so-how-risky-is-microsoft",
+    "href": "week11-slides.html#so-how-risky-is-microsoft",
+    "title": "Time Series Regression",
+    "section": "So, how risky is Microsoft?",
+    "text": "So, how risky is Microsoft?\nThe full workflow, start to finish — levels to returns to beta:\nimport pandas as pd\nimport statsmodels.formula.api as smf\n\ndf = pd.read_csv(data_path)\ndf[\"pct_msft\"] = df[\"p_MSFT\"].pct_change() * 100\ndf[\"pct_sp500\"] = df[\"p_SP500\"].pct_change() * 100\n\nmodel = smf.ols(\"pct_msft ~ pct_sp500\", data=df).fit(cov_type=\"HC1\")\nprint(model.params)\n\nIntercept      0.54pct_sp500     1.26\n\n\nOnce returns replace levels, the spurious-trend problem disappears — the real relationship is a beta of : Microsoft moves noticeably more than the market, in the same direction\nIn the Arizona case, differencing wasn’t enough: month dummies halved the temperature coefficients. Newey-West SEs changed little, but they had to be checked"
+  },
+  {
+    "objectID": "week11-slides.html#summary",
+    "href": "week11-slides.html#summary",
+    "title": "Time Series Regression",
+    "section": "Summary",
+    "text": "Summary\n\nTime series data lets us follow one unit over time, but trend, seasonality and random walks can all produce spurious results\nFirst differences (or percent/log changes) are the standard fix for trend; seasonal dummies handle seasonality\nSerial correlation doesn’t bias coefficients, but breaks standard errors — Newey-West SEs or a lagged DV both fix it\nEffects can arrive with a delay — lags let a regression capture that directly"
+  },
+  {
+    "objectID": "week11-slides.html#online-session",
+    "href": "week11-slides.html#online-session",
+    "title": "Time Series Regression",
+    "section": "Online session",
+    "text": "Online session\nForecasting from time series data: cross-validation for time series, long- and short-horizon forecasts, ARIMA and VAR."
+  },
+  {
+    "objectID": "week11-slides.html#coming-up",
+    "href": "week11-slides.html#coming-up",
+    "title": "Time Series Regression",
+    "section": "Coming up",
+    "text": "Coming up\n\nWeek 12: Portfolio presentations and assessment review\n\nSubmit your notebook by 10am, then present it in the workshop"
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#section",
+    "href": "week11-slides-no-answers.html#section",
+    "title": "Time Series Regression",
+    "section": "",
+    "text": "Time series regression\nEvery dataset so far has been a snapshot — many units, one point in time. What changes when it’s one unit, followed through time?"
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#how-risky-is-microsoft-stock",
+    "href": "week11-slides-no-answers.html#how-risky-is-microsoft-stock",
+    "title": "Time Series Regression",
+    "section": "How risky is Microsoft stock?",
+    "text": "How risky is Microsoft stock?\n\n\nBusiness question: you’re considering investing in Microsoft stock. How much does it move when the overall market moves — and how would you even estimate that?\n\n\nWe have Microsoft’s share price and the S&P 500 index at the end of every month, from December 1997 to December 2018."
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#the-naive-answer",
+    "href": "week11-slides-no-answers.html#the-naive-answer",
+    "title": "Time Series Regression",
+    "section": "The naive answer",
+    "text": "The naive answer\nNaive answer: regress the Microsoft share price directly on the S&P 500 index level. Read off the slope.\n\nWhy it’s not that simple: both series have climbed for two decades. Two things that both trend upward will look related whether or not they actually are — and that’s before we’ve even asked whether “same day” is even the right comparison."
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#what-we-need",
+    "href": "week11-slides-no-answers.html#what-we-need",
+    "title": "Time Series Regression",
+    "section": "What we need",
+    "text": "What we need\n\nAn understanding of what makes time series data different from the cross-sections we’ve used all module\nA way to tell a genuine relationship apart from two variables that just happen to drift the same direction\nThe tools to fix it when regression assumptions specific to time series data break down"
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#whats-special-about-time-series-data",
+    "href": "week11-slides-no-answers.html#whats-special-about-time-series-data",
+    "title": "Time Series Regression",
+    "section": "What’s special about time series data",
+    "text": "What’s special about time series data"
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#new-notation-new-opportunities",
+    "href": "week11-slides-no-answers.html#new-notation-new-opportunities",
+    "title": "Time Series Regression",
+    "section": "New notation, new opportunities",
+    "text": "New notation, new opportunities\n\nTime series data follows one unit across many time periods: \\(y_t,\\ t = 1, 2, \\dots, T\\)\nOrdering matters — this is the key difference from every cross-section this module has used\nNew opportunities: we can ask how \\(y\\) responds to a change in \\(x\\), immediately or with a delay\nNew complications: frequency, gaps, and — the big one — values that aren’t independent of their own past\n\n\nOne thing that hasn’t changed: everything here still uncovers an association, not automatically a causal effect. “Electricity use responds to temperature” is a real physical mechanism, but a regression alone can’t tell us that — it’s the same potential-outcomes/DAG reasoning from Week 9, just applied to a series that happens to be ordered in time."
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#trend",
+    "href": "week11-slides-no-answers.html#trend",
+    "title": "Time Series Regression",
+    "section": "Trend",
+    "text": "Trend\n\\[\\Delta y_t = y_t - y_{t-1}\\]\n\nPositive trend: \\(E[\\Delta y_t] &gt; 0\\) on average. Negative trend is the mirror image.\nLinear trend: the change itself is stable on average\n\n\\[E[\\Delta y_t] \\approx \\text{constant over time}\\]"
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#trend-continued",
+    "href": "week11-slides-no-answers.html#trend-continued",
+    "title": "Time Series Regression",
+    "section": "Trend (continued)",
+    "text": "Trend (continued)\n\nExponential trend: the relative change is stable on average — common for prices, income, anything that compounds\n\n\\[E\\left[\\frac{\\Delta y_t}{y_{t-1}}\\right] \\approx \\text{constant over time}\\]\n\n\nPlot.plot({\n  width: 620, height: 230,\n  x: {label: \"Date\", type: \"utc\", ticks: \"5 years\", tickFormat: \"%Y\"},\n  y: {label: \"Monthly electricity consumption (Q)\"},\n  marks: [Plot.line(az_trend_chart, {x: \"date\", y: \"Q\", stroke: \"#2d6a4f\"})]\n})\n\n\n\n\n\n\nArizona’s monthly electricity consumption, 2001–2018: a real, visible upward drift as the state’s population and demand grew."
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#seasonality",
+    "href": "week11-slides-no-answers.html#seasonality",
+    "title": "Time Series Regression",
+    "section": "Seasonality",
+    "text": "Seasonality\n\nThe expected value changes periodically — by day of week, month, or hour\nCan be linear (constant seasonal gaps) or exponential (constant relative gaps)\nBoth trend and seasonality make time series regression harder than cross-sectional regression\n\n\n\nPlot.plot({\n  width: 620, height: 260,\n  x: {label: \"Month\", domain: az_seasonal_chart.map(d =&gt; d.label)},\n  y: {label: \"Avg. consumption (Q)\"},\n  marks: [Plot.barY(az_seasonal_chart, {x: \"label\", y: \"avg\", fill: \"#5b7fbd\"}), Plot.ruleY([0])]\n})\n\n\n\n\n\n\nSame data, averaged by calendar month: a clear summer peak — air conditioning — with a smaller winter uptick too."
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#stationarity",
+    "href": "week11-slides-no-answers.html#stationarity",
+    "title": "Time Series Regression",
+    "section": "Stationarity",
+    "text": "Stationarity\nA stationary time series has the same expected value and distribution at every point in time. Stability, full stop.\n\nNon-stationary series break this in one of three ways:\n\nHas a trend\nHas seasonality\nHas an unstable, ever-widening spread — a random walk\n\n\n\n\n{\n  const opts = {x: {type: \"utc\", ticks: \"5 years\", tickFormat: \"%Y\", label: null}};\n  const q = Plot.plot({...opts, width: 300, height: 180, y: {label: \"Q (level)\"},\n    marks: [Plot.line(az_stationarity_chart, {x: \"date\", y: \"Q\", stroke: \"#c0392b\"})]});\n  const dq = Plot.plot({...opts, width: 300, height: 180, y: {label: \"ΔlnQ\"},\n    marks: [Plot.ruleY([0]), Plot.line(az_stationarity_chart, {x: \"date\", y: \"dlnQ\", stroke: \"#2d6a4f\"})]});\n  return html`&lt;div style=\"display:flex;gap:10px;justify-content:center;\"&gt;${q}${dq}&lt;/div&gt;`\n}\n\n\n\n\n\n\nSame series, two forms: raw consumption (red) trends and swings with the season — non-stationary. Its log-difference (green) hovers around a stable mean instead — stationary. We’ll see exactly how to get from one to the other shortly."
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#random-walk",
+    "href": "week11-slides-no-answers.html#random-walk",
+    "title": "Time Series Regression",
+    "section": "Random walk",
+    "text": "Random walk\n\\[y_t = y_{t-1} + e_t\\]\n\nToday’s value is yesterday’s value, plus a completely random, unpredictable shock\nWhatever happened last period doesn’t influence the size of today’s shock — but \\(y_t\\) still carries forward everything that came before\nThe spread of possible values grows the further out you go — impossible to predict beyond a drift"
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#five-simulated-random-walks",
+    "href": "week11-slides-no-answers.html#five-simulated-random-walks",
+    "title": "Time Series Regression",
+    "section": "Five simulated random walks",
+    "text": "Five simulated random walks\n\nPlot.plot({\n  width: 700, height: 420,\n  x: {label: \"Time period\"}, y: {label: \"Value of the simulated variable\"},\n  marks: [\n    Plot.line(random_walks, {x: \"t\", y: \"value\", stroke: \"series\"}),\n  ],\n  color: {legend: true}\n})\n\n\n\n\n\n\n\nSame random process, five runs, all starting from the same value. Each wanders further from zero as time passes — no reverting, no stable average. Many real business variables (stock prices, market indices) are well approximated by a random walk."
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#task-simulate-a-random-walk-yourself",
+    "href": "week11-slides-no-answers.html#task-simulate-a-random-walk-yourself",
+    "title": "Time Series Regression",
+    "section": "Task — simulate a random walk yourself",
+    "text": "Task — simulate a random walk yourself\n\nOpen the Colab notebook. Using numpy, generate 100 random shocks (np.random.normal), turn them into a random walk with np.cumsum, and plot it with matplotlib. Then generate a second series that’s just the raw shocks, unsummed, and plot that alongside it. What’s different about the two? No further syntax hints."
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#what-you-should-have-found",
+    "href": "week11-slides-no-answers.html#what-you-should-have-found",
+    "title": "Time Series Regression",
+    "section": "What you should have found",
+    "text": "What you should have found\n\nRevealed in the workshop"
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#case-study-microsoft-and-the-sp-500",
+    "href": "week11-slides-no-answers.html#case-study-microsoft-and-the-sp-500",
+    "title": "Time Series Regression",
+    "section": "Case study: Microsoft and the S&P 500",
+    "text": "Case study: Microsoft and the S&P 500"
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#the-trap-of-levels",
+    "href": "week11-slides-no-answers.html#the-trap-of-levels",
+    "title": "Time Series Regression",
+    "section": "The trap of levels",
+    "text": "The trap of levels\n\n{\n  const opts = {x: {type: \"utc\", ticks: \"5 years\", tickFormat: \"%Y\", label: \"Date\"}};\n  const msft = Plot.plot({...opts, width: 340, height: 460, y: {label: \"Microsoft price (US$)\"},\n    marks: [Plot.line(levels_data, {x: \"date\", y: \"p_MSFT\", stroke: \"#2d6a4f\"})]});\n  const sp500 = Plot.plot({...opts, width: 340, height: 460, y: {label: \"S&P 500 index\"},\n    marks: [Plot.line(levels_data, {x: \"date\", y: \"p_SP500\", stroke: \"#5b7fbd\"})]});\n  return html`&lt;div style=\"display:flex;gap:16px;justify-content:center;\"&gt;${msft}${sp500}&lt;/div&gt;`\n}\n\n\n\n\n\n\nMicrosoft’s share price and the S&P 500 index, 1998–2018 — both climbing for two decades (on very different scales, so each gets its own axis). Exactly the shape that makes a naive levels-on-levels regression dangerous."
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#time-series-regression-same-notation",
+    "href": "week11-slides-no-answers.html#time-series-regression-same-notation",
+    "title": "Time Series Regression",
+    "section": "Time series regression, same notation",
+    "text": "Time series regression, same notation\n\nRegression on time series data is defined and estimated exactly the same way as any other regression\nWe just add one thing: a time index, on both \\(y_t\\) and \\(x_t\\)\nThat index reminds us the data is ordered in time — and matters later, once we start adding other time periods to the regression\n\n\\[y_t^E = \\alpha + \\beta x_t\\]"
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#regression-in-differences",
+    "href": "week11-slides-no-answers.html#regression-in-differences",
+    "title": "Time Series Regression",
+    "section": "Regression in differences",
+    "text": "Regression in differences\n\nInstead of the level of \\(y\\) and the level of \\(x\\), we can regress the change in \\(y\\) on the change in \\(x\\)\nA change in a variable is a first difference — the difference between time \\(t\\) and the previous period, \\(t-1\\)\n\n\\[\\Delta y_t = y_t - y_{t-1}\\]\n\\[\\Delta y_t^E = \\alpha + \\beta \\Delta x_t\\]\n\n\\(\\alpha\\) is the average change in \\(y\\) when \\(x\\) doesn’t change at all. \\(\\beta\\) shows how much more \\(y\\) is expected to change when \\(x\\) changes by one more unit — “more” matters here, because \\(y\\) was already expected to change by \\(\\alpha\\) even with \\(x\\) standing still."
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#what-the-naive-regression-says",
+    "href": "week11-slides-no-answers.html#what-the-naive-regression-says",
+    "title": "Time Series Regression",
+    "section": "What the naive regression says",
+    "text": "What the naive regression says\n\nnaive = smf.ols(\"p_MSFT ~ p_SP500\", data=df).fit(cov_type=\"HC1\")\n\n\nhtml`&lt;div style=\"text-align:center;padding-top:10px;font-size:1.2em;\"&gt;Slope &lt;b&gt;${naive_slope}&lt;/b&gt; &nbsp;&nbsp; R² &lt;b&gt;${naive_r2}&lt;/b&gt;&lt;/div&gt;`\n\n\n\n\n\n\n\nAn R² of  looks impressive. But both prices climbed for twenty years, so almost anything that also climbed would fit well. The slope is dollars of Microsoft per index point, which isn’t a quantity any investor uses. We need series that don’t trend."
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#from-levels-to-returns",
+    "href": "week11-slides-no-answers.html#from-levels-to-returns",
+    "title": "Time Series Regression",
+    "section": "From levels to returns",
+    "text": "From levels to returns\n\nPortfolio managers think in monthly returns, not price levels — so that’s the natural unit here too\nTake the closing price on the last trading day of each month\nCompute the percent change month to month\n\n\\[pctchange(y_t) = 100 \\times \\frac{y_t - y_{t-1}}{y_{t-1}}\\]"
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#monthly-returns-both-series",
+    "href": "week11-slides-no-answers.html#monthly-returns-both-series",
+    "title": "Time Series Regression",
+    "section": "Monthly returns, both series",
+    "text": "Monthly returns, both series\nSame two series as the last slide — Microsoft’s monthly return and the S&P 500’s — now converted from price levels into percent change, month over month:\n\nPlot.plot({\n  width: 700, height: 400,\n  x: {label: \"Date\", type: \"utc\", ticks: \"5 years\", tickFormat: \"%Y\"},\n  y: {label: \"Monthly return (%)\"},\n  color: {legend: true, domain: [\"Microsoft\", \"S&P 500\"], range: [\"#2d6a4f\", \"#5b7fbd\"]},\n  marks: [\n    Plot.ruleY([0]),\n    Plot.line(returns_data, {x: \"date\", y: \"pct_msft\", stroke: () =&gt; \"Microsoft\"}),\n    Plot.line(returns_data, {x: \"date\", y: \"pct_sp500\", stroke: () =&gt; \"S&P 500\"}),\n  ]\n})\n\n\n\n\n\n\nBoth series now hover around a stable average — this is what a stationary series looks like."
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#the-real-regression",
+    "href": "week11-slides-no-answers.html#the-real-regression",
+    "title": "Time Series Regression",
+    "section": "The real regression",
+    "text": "The real regression\nimport statsmodels.formula.api as smf\n\nstock_model = smf.ols(\"pct_msft ~ pct_sp500\", data=df).fit(cov_type=\"HC1\")\n\nhtml`&lt;pre style=\"font-family:'SF Mono','Menlo',monospace;font-size:0.52em;line-height:1.35;\n                  background:#f6f6f8;border:1px solid #e0e0e6;border-radius:6px;\n                  padding:8px 14px;overflow-x:auto;white-space:pre;\"&gt;${stock_summary_text}&lt;/pre&gt;`"
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#reading-the-result",
+    "href": "week11-slides-no-answers.html#reading-the-result",
+    "title": "Time Series Regression",
+    "section": "Reading the result",
+    "text": "Reading the result\n\n{\n  return html`&lt;div style=\"text-align:center;padding-top:10px;\"&gt;\n    &lt;div style=\"font-size:1.3em;\"&gt;&lt;b&gt;${stock_beta}&lt;/b&gt; — when the S&P 500 moves 1% in a month, Microsoft moves &lt;b&gt;${stock_beta}%&lt;/b&gt; on average&lt;/div&gt;\n    &lt;div style=\"font-size:1em;color:#666;padding-top:10px;\"&gt;α = ${stock_alpha}, R² = ${stock_r2}, N = ${stock_n} months&lt;/div&gt;\n  &lt;/div&gt;`\n}\n\n\n\n\n\n\n\nThis is Microsoft’s beta, the measure finance uses for how risky a stock is relative to the market. The R² falls from  (levels) to  (returns): most of the levels fit was the shared trend."
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#scatter-and-regression-line",
+    "href": "week11-slides-no-answers.html#scatter-and-regression-line",
+    "title": "Time Series Regression",
+    "section": "Scatter and regression line",
+    "text": "Scatter and regression line\n\nPlot.plot({\n  width: 560, height: 580,\n  x: {label: \"S&P 500 monthly return (%)\"}, y: {label: \"Microsoft monthly return (%)\"},\n  marks: [\n    Plot.dot(scatter_data, {x: \"pct_sp500\", y: \"pct_msft\", fill: \"#5b7fbd\", fillOpacity: 0.5, r: 3}),\n    Plot.linearRegressionY(scatter_data, {x: \"pct_sp500\", y: \"pct_msft\", stroke: \"#2d6a4f\"}),\n  ]\n})"
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#spurious-regression-and-fixing-it",
+    "href": "week11-slides-no-answers.html#spurious-regression-and-fixing-it",
+    "title": "Time Series Regression",
+    "section": "Spurious regression, and fixing it",
+    "text": "Spurious regression, and fixing it"
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#when-correlation-is-just-two-trends",
+    "href": "week11-slides-no-answers.html#when-correlation-is-just-two-trends",
+    "title": "Time Series Regression",
+    "section": "When correlation is just two trends",
+    "text": "When correlation is just two trends\n\nCottage cheese consumption per person and the US violent crime rate correlate at r =  over 1990–2021 (Tyler Vigen, Spurious Correlations). Neither causes the other — both simply drifted downward over the same three decades.\n\n\n\n{\n  const opts = {x: {label: \"Year\", tickFormat: d =&gt; String(d)}};\n  const cheese = Plot.plot({...opts, width: 340, height: 280, y: {label: \"Cottage cheese (lbs/person)\"},\n    marks: [Plot.line(cheese_crime_chart, {x: \"year\", y: \"cheese\", stroke: \"#2d6a4f\"})]});\n  const crime = Plot.plot({...opts, width: 340, height: 280, y: {label: \"Violent crime (per 100,000)\"},\n    marks: [Plot.line(cheese_crime_chart, {x: \"year\", y: \"crime\", stroke: \"#c0392b\"})]});\n  return html`&lt;div style=\"display:flex;gap:16px;justify-content:center;\"&gt;${cheese}${crime}&lt;/div&gt;`\n}\n\n\n\n\n\n\n\n\nTrend and seasonality act like confounders — omitted variables that create an association where none exists. The regression can’t tell the difference between “these move together because they’re related” and “these move together because they’re both just declining over the same thirty years.”"
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#the-fix-differencing",
+    "href": "week11-slides-no-answers.html#the-fix-differencing",
+    "title": "Time Series Regression",
+    "section": "The fix: differencing",
+    "text": "The fix: differencing\n\nReplace variables in the regression with their first differences — this removes the trend and is often enough to make a series stationary\nSame idea in relative terms: percent changes, or their close approximation, log differences\n\n\\[\\Delta y_t^E = \\alpha + \\beta \\Delta x_t\\]\n\n\\(\\alpha\\): how much \\(y\\) changes on average when \\(x\\) doesn’t change. \\(\\beta\\): how much more \\(y\\) changes when \\(x\\) changes by one more unit — additional to \\(\\alpha\\), not instead of it."
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#the-fix-seasonal-dummies",
+    "href": "week11-slides-no-answers.html#the-fix-seasonal-dummies",
+    "title": "Time Series Regression",
+    "section": "The fix: seasonal dummies",
+    "text": "The fix: seasonal dummies\n\nDifferencing handles trend. Seasonality needs its own fix — include a dummy for each season (month, day of week, whatever the cycle is)\n\n\\[y_t^E = \\alpha + \\beta x_t + \\delta_{Jan} + \\delta_{Feb} + \\dots + \\delta_{Nov}\\]\n\nOne category held out as reference, exactly like any other categorical variable since Week 6"
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#the-data-arizona-electricity",
+    "href": "week11-slides-no-answers.html#the-data-arizona-electricity",
+    "title": "Time Series Regression",
+    "section": "The data: Arizona electricity",
+    "text": "The data: Arizona electricity\n\nQ: monthly residential electricity consumption in Arizona, in millions of kWh\nFebruary 2001 to March 2018 — 206 months, one row per month"
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#task-absolute-vs.-relative-differences",
+    "href": "week11-slides-no-answers.html#task-absolute-vs.-relative-differences",
+    "title": "Time Series Regression",
+    "section": "Task — absolute vs. relative differences",
+    "text": "Task — absolute vs. relative differences\n\nBusiness question: which transformation actually stabilises a time series — and does it matter which one you pick?\nUsing the Arizona electricity data, compute both .diff() (absolute) and .pct_change() (relative, ×100) on Q, the monthly consumption. Plot the two transformed series against the raw levels. Does either look more stable? No further syntax hints."
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#what-you-should-have-found-1",
+    "href": "week11-slides-no-answers.html#what-you-should-have-found-1",
+    "title": "Time Series Regression",
+    "section": "What you should have found",
+    "text": "What you should have found\n\nRevealed in the workshop"
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#testing-for-a-random-walk-formally",
+    "href": "week11-slides-no-answers.html#testing-for-a-random-walk-formally",
+    "title": "Time Series Regression",
+    "section": "Testing for a random walk, formally",
+    "text": "Testing for a random walk, formally"
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#is-it-really-a-random-walk",
+    "href": "week11-slides-no-answers.html#is-it-really-a-random-walk",
+    "title": "Time Series Regression",
+    "section": "Is it really a random walk?",
+    "text": "Is it really a random walk?\n\nWe’ve drawn random walks and eyeballed the Microsoft chart — but how do we actually know, rather than guess?\nUnit root test: fit \\(y_t = \\alpha + \\rho y_{t-1} + e_t\\), and test whether \\(\\rho = 1\\)\n\\(\\rho = 1\\) is a unit root — the series is a random walk, its spread growing forever. \\(\\rho &lt; 1\\) means it reverts to a stable mean — stationary, or close to it\n\n\n\\(H_0: \\rho = 1\\) (unit root, random walk) vs. \\(H_1: \\rho &lt; 1\\) (stationary). We want to reject \\(H_0\\) before trusting a levels regression on that series.\n\n\nstatsmodels runs this as the Augmented Dickey-Fuller test — Gabor & Kézdi’s own textbook uses a close relative, the Phillips-Perron test, built on exactly the regression above. Same question, same hypotheses; a large p-value means we can’t reject a unit root either way.\n\nfrom statsmodels.tsa.stattools import adfuller\n\nstat, pvalue, used_lag, nobs, crit_values, icbest = adfuller(df[\"p_MSFT\"], autolag=\"AIC\")"
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#testing-microsofts-stock-price",
+    "href": "week11-slides-no-answers.html#testing-microsofts-stock-price",
+    "title": "Time Series Regression",
+    "section": "Testing Microsoft’s stock price",
+    "text": "Testing Microsoft’s stock price\n\nfor col in [\"p_MSFT\", \"pct_msft\"]:\n    stat, pvalue, *_ = adfuller(df[col].dropna(), autolag=\"AIC\")\n    print(col, round(stat, 2), round(pvalue, 4))\n\n\n{\n  return html`&lt;table style=\"margin:16px auto 0;font-family:sans-serif;font-size:1.1em;border-collapse:collapse;\"&gt;\n    &lt;tr style=\"border-bottom:2px solid #1a1a2e;\"&gt;&lt;th style=\"padding:6px 24px;\"&gt;Series&lt;/th&gt;&lt;th style=\"padding:6px 24px;\"&gt;ADF statistic&lt;/th&gt;&lt;th style=\"padding:6px 24px;\"&gt;p-value&lt;/th&gt;&lt;/tr&gt;\n    ${unit_root_rows.map(d =&gt; `&lt;tr style=\"border-bottom:1px solid #ddd;\"&gt;&lt;td style=\"padding:5px 24px;\"&gt;${d.label}&lt;/td&gt;&lt;td style=\"padding:5px 24px;text-align:center;\"&gt;${d.stat}&lt;/td&gt;&lt;td style=\"padding:5px 24px;text-align:center;font-weight:700;\"&gt;${d.pvalue.toFixed(4)}&lt;/td&gt;&lt;/tr&gt;`).join('')}\n  &lt;/table&gt;`\n}\n\n\n\n\n\n\n\nThe price level has a p-value of essentially 1 — nowhere close to rejecting a unit root, exactly consistent with a random walk. The monthly return has a p-value of 0.000 — comfortably rejects it, confirming what “returns look stationary” already suggested by eye."
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#task-test-it-yourself",
+    "href": "week11-slides-no-answers.html#task-test-it-yourself",
+    "title": "Time Series Regression",
+    "section": "Task — test it yourself",
+    "text": "Task — test it yourself\n\nUsing the Arizona electricity data, run adfuller() on Q (the raw monthly consumption level) and on dlnQ (its log-difference — the same transformation from a couple of slides ago). What does each test tell you? No further syntax hints."
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#what-you-should-have-found-2",
+    "href": "week11-slides-no-answers.html#what-you-should-have-found-2",
+    "title": "Time Series Regression",
+    "section": "What you should have found",
+    "text": "What you should have found\n\nRevealed in the workshop"
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#practical-implications",
+    "href": "week11-slides-no-answers.html#practical-implications",
+    "title": "Time Series Regression",
+    "section": "Practical implications",
+    "text": "Practical implications\nGábor & Kézdi’s own checklist — the thing we’ve actually just done, start to finish:\n\nCheck if your variable is stationary — visualise it, and run a unit-root test\nIf it’s trending, or a random walk — take differences, or percent/log changes (rarely, difference twice if one pass still has a unit root)\nIf it’s seasonal — include seasonal dummies\n\n\nWith that confirmed, on to the next way a time series regression can go wrong: serial correlation."
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#serial-correlation",
+    "href": "week11-slides-no-answers.html#serial-correlation",
+    "title": "Time Series Regression",
+    "section": "Serial correlation",
+    "text": "Serial correlation"
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#correlated-with-its-own-past",
+    "href": "week11-slides-no-answers.html#correlated-with-its-own-past",
+    "title": "Time Series Regression",
+    "section": "Correlated with its own past",
+    "text": "Correlated with its own past\n\\[\\rho_1 = Corr[y_t, y_{t-1}]\\]\n\nSerial correlation: a variable correlated with its own lagged values\n\\(\\rho_1 = 0\\) means no serial correlation — “white noise,” order doesn’t matter, just like cross-sectional data\nPositive serial correlation: if \\(y_t\\) is above average, \\(y_{t+1}\\) is more likely to be above average too"
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#two-simulated-series",
+    "href": "week11-slides-no-answers.html#two-simulated-series",
+    "title": "Time Series Regression",
+    "section": "Two simulated series",
+    "text": "Two simulated series\n\n{\n  const opts = {x: {label: \"Time period\"}, y: {label: \"Value\", domain: [-4, 4]}};\n  const high = Plot.plot({...opts, width: 340, height: 360,\n    marks: [Plot.ruleY([0]), Plot.line(serial_corr_rho08, {x: \"t\", y: \"value\", stroke: \"#2d6a4f\"})]});\n  const none = Plot.plot({...opts, width: 340, height: 360,\n    marks: [Plot.ruleY([0]), Plot.line(serial_corr_rho0, {x: \"t\", y: \"value\", stroke: \"#c0392b\"})]});\n  return html`&lt;div&gt;\n    &lt;div style=\"display:flex;gap:16px;justify-content:center;\"&gt;\n      &lt;div style=\"text-align:center;\"&gt;&lt;div style=\"font-family:sans-serif;font-weight:700;\"&gt;ρ = 0.8&lt;/div&gt;${high}&lt;/div&gt;\n      &lt;div style=\"text-align:center;\"&gt;&lt;div style=\"font-family:sans-serif;font-weight:700;\"&gt;ρ = 0&lt;/div&gt;${none}&lt;/div&gt;\n    &lt;/div&gt;\n  &lt;/div&gt;`\n}\n\n\n\n\n\n\n\nSame scale, same length, same kind of random shock each period. The left series tends to stay on whichever side of zero it’s already on — long runs above, long runs below. The right series has no memory of its own past at all: it crosses zero constantly, with no persistence."
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#why-this-breaks-the-standard-errors",
+    "href": "week11-slides-no-answers.html#why-this-breaks-the-standard-errors",
+    "title": "Time Series Regression",
+    "section": "Why this breaks the standard errors",
+    "text": "Why this breaks the standard errors\n\nSerial correlation doesn’t bias the coefficient — but it makes the usual standard errors wrong, often badly so\nEven heteroskedasticity-robust SEs (the HC1 we’ve used since Week 5) don’t fix this — a different problem needs a different tool\n\n\nTwo fixes:\n\nNewey-West standard errors — built to handle serial correlation directly (and heteroskedasticity too), needs a choice of how many lags to account for. In statsmodels, this is cov_type=\"HAC\" (Heteroskedasticity- and Autocorrelation-Consistent) with cov_kwds={\"maxlags\": ...} — “HAC” is the library’s name for the Newey-West family, not a different thing.\nInclude a lagged dependent variable in the regression itself — usually one lag is enough"
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#case-study-electricity-and-temperature",
+    "href": "week11-slides-no-answers.html#case-study-electricity-and-temperature",
+    "title": "Time Series Regression",
+    "section": "Case study: electricity and temperature",
+    "text": "Case study: electricity and temperature\n\nMonthly residential electricity use in Arizona, and temperature measured as cooling degree days and heating degree days, 2001–2018\nBusiness question: how much does electricity demand change when temperature changes?\nBoth are in changes (log change in consumption, change in degree days). We fit it twice: without and with month dummies\n\n\n# cov_type=\"HAC\" is Newey-West standard errors; maxlags is how many lags to allow for\nsmf.ols(\"dlnQ ~ dCD + dHD\", data=df).fit(cov_type=\"HAC\", cov_kwds={\"maxlags\": 12})\nsmf.ols(\"dlnQ ~ dCD + dHD + C(month)\", data=df).fit(cov_type=\"HAC\", cov_kwds={\"maxlags\": 12})\n\n\nhtml`&lt;table style=\"margin:10px auto 0;font-family:sans-serif;font-size:0.95em;border-collapse:collapse;\"&gt;\n  &lt;tr style=\"border-bottom:2px solid #1a1a2e;\"&gt;&lt;th style=\"padding:5px 18px;\"&gt;&lt;/th&gt;&lt;th style=\"padding:5px 18px;\" colspan=\"2\"&gt;Without month dummies&lt;/th&gt;&lt;th style=\"padding:5px 18px;\" colspan=\"2\"&gt;With month dummies&lt;/th&gt;&lt;/tr&gt;\n  ${month_compare_rows.map(d =&gt; `&lt;tr style=\"border-bottom:1px solid #ddd;\"&gt;&lt;td style=\"padding:4px 18px;\"&gt;${d.variable}&lt;/td&gt;&lt;td style=\"padding:4px 12px;text-align:center;\"&gt;${d.without}&lt;/td&gt;&lt;td style=\"padding:4px 12px;text-align:center;color:#555;\"&gt;${d.without_se}&lt;/td&gt;&lt;td style=\"padding:4px 12px;text-align:center;font-weight:700;\"&gt;${d.with}&lt;/td&gt;&lt;td style=\"padding:4px 12px;text-align:center;color:#555;\"&gt;${d.with_se}&lt;/td&gt;&lt;/tr&gt;`).join('')}\n&lt;/table&gt;`\n\n\n\n\n\n\n\nThe season drives both temperature and electricity use (air conditioning in summer, holidays in December), so without month dummies the temperature coefficients pick up part of the season and come out about twice as large. With them, one more cooling degree day in a month goes with about 1.7% more electricity use. This matches the textbook’s own result."
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#comparing-standard-errors-for-real",
+    "href": "week11-slides-no-answers.html#comparing-standard-errors-for-real",
+    "title": "Time Series Regression",
+    "section": "Comparing standard errors, for real",
+    "text": "Comparing standard errors, for real\n\n{\n  return html`&lt;table style=\"margin:16px auto 0;font-family:sans-serif;font-size:0.85em;border-collapse:collapse;\"&gt;\n    &lt;tr style=\"border-bottom:2px solid #1a1a2e;\"&gt;&lt;th style=\"padding:5px 14px;\"&gt;Variable&lt;/th&gt;&lt;th style=\"padding:5px 14px;\" colspan=\"2\"&gt;Simple SE&lt;/th&gt;&lt;th style=\"padding:5px 14px;\" colspan=\"2\"&gt;Newey-West&lt;/th&gt;&lt;th style=\"padding:5px 14px;\" colspan=\"2\"&gt;Lagged DV&lt;/th&gt;&lt;/tr&gt;\n    ${se_compare_rows.map(d =&gt; `&lt;tr style=\"border-bottom:1px solid #ddd;\"&gt;\n      &lt;td style=\"padding:4px 14px;\"&gt;${d.variable}&lt;/td&gt;\n      &lt;td style=\"padding:4px 14px;text-align:center;\"&gt;${d.simple}&lt;/td&gt;&lt;td style=\"padding:4px 14px;text-align:center;color:#555;\"&gt;${d.simple_se}&lt;/td&gt;\n      &lt;td style=\"padding:4px 14px;text-align:center;\"&gt;${d.nw}&lt;/td&gt;&lt;td style=\"padding:4px 14px;text-align:center;color:#555;\"&gt;${d.nw_se}&lt;/td&gt;\n      &lt;td style=\"padding:4px 14px;text-align:center;\"&gt;${d.lagdv}&lt;/td&gt;&lt;td style=\"padding:4px 14px;text-align:center;color:#555;\"&gt;${d.lagdv_se}&lt;/td&gt;\n    &lt;/tr&gt;`).join('')}\n  &lt;/table&gt;`\n}\n\n\n\n\n\n\n\nAll three include month dummies; N =  months. The three approaches agree closely here, a sign that the serial correlation left in this series isn’t severe. That’s worth checking, not assuming."
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#lags-of-x",
+    "href": "week11-slides-no-answers.html#lags-of-x",
+    "title": "Time Series Regression",
+    "section": "Lags of x",
+    "text": "Lags of x"
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#when-effects-take-time-to-arrive",
+    "href": "week11-slides-no-answers.html#when-effects-take-time-to-arrive",
+    "title": "Time Series Regression",
+    "section": "When effects take time to arrive",
+    "text": "When effects take time to arrive\n\nA lagged association: \\(x\\) affects \\(y\\) not immediately, but one or more periods later\nUseful whenever there’s a real-world delay — people don’t necessarily change behaviour the moment conditions change\n\n\\[\\Delta y_t^E = \\alpha + \\beta_0 \\Delta x_t + \\beta_1 \\Delta x_{t-1} + \\beta_2 \\Delta x_{t-2}\\]\n\\(\\beta_0\\): same-period effect. \\(\\beta_1\\): how much more \\(y\\) changes next period after \\(x\\) moved, holding \\(x\\) fixed elsewhere. The cumulative effect is \\(\\beta_0 + \\beta_1 + \\beta_2\\)."
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#real-lagged-effects-on-real-data",
+    "href": "week11-slides-no-answers.html#real-lagged-effects-on-real-data",
+    "title": "Time Series Regression",
+    "section": "Real lagged effects, on real data",
+    "text": "Real lagged effects, on real data\n\n{\n  return html`&lt;table style=\"margin:16px auto 0;font-family:sans-serif;font-size:1em;border-collapse:collapse;\"&gt;\n    &lt;tr style=\"border-bottom:2px solid #1a1a2e;\"&gt;&lt;th style=\"padding:6px 22px;\"&gt;Timing&lt;/th&gt;&lt;th style=\"padding:6px 22px;\"&gt;ΔCD&lt;/th&gt;&lt;th style=\"padding:6px 22px;\"&gt;ΔHD&lt;/th&gt;&lt;/tr&gt;\n    ${lag_rows.map(d =&gt; `&lt;tr style=\"border-bottom:1px solid #ddd;\"&gt;&lt;td style=\"padding:5px 22px;\"&gt;${d.lag}&lt;/td&gt;&lt;td style=\"padding:5px 22px;text-align:center;\"&gt;${d.cd}&lt;/td&gt;&lt;td style=\"padding:5px 22px;text-align:center;\"&gt;${d.hd}&lt;/td&gt;&lt;/tr&gt;`).join('')}\n  &lt;/table&gt;`\n}\n\n\n\n\n\n\n\ndf[\"dCD_lag1\"] = df[\"dCD\"].shift(1)   # and the same for lag 2, and for dHD\nmodel_lags = smf.ols(\"dlnQ ~ dCD + dCD_lag1 + dCD_lag2 + dHD + dHD_lag1 + dHD_lag2 + C(month)\",\n                     data=df).fit(cov_type=\"HC1\")\n\n\nWith month dummies, the cumulative effect of ΔCD across the three months is . Part of the effect arrives a month later: people don’t fully adjust their electricity use the moment the weather changes."
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#back-to-the-question",
+    "href": "week11-slides-no-answers.html#back-to-the-question",
+    "title": "Time Series Regression",
+    "section": "Back to the question",
+    "text": "Back to the question"
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#so-how-risky-is-microsoft",
+    "href": "week11-slides-no-answers.html#so-how-risky-is-microsoft",
+    "title": "Time Series Regression",
+    "section": "So, how risky is Microsoft?",
+    "text": "So, how risky is Microsoft?\nThe full workflow, start to finish — levels to returns to beta:\nimport pandas as pd\nimport statsmodels.formula.api as smf\n\ndf = pd.read_csv(data_path)\ndf[\"pct_msft\"] = df[\"p_MSFT\"].pct_change() * 100\ndf[\"pct_sp500\"] = df[\"p_SP500\"].pct_change() * 100\n\nmodel = smf.ols(\"pct_msft ~ pct_sp500\", data=df).fit(cov_type=\"HC1\")\nprint(model.params)\n\nIntercept      0.54pct_sp500     1.26\n\n\nOnce returns replace levels, the spurious-trend problem disappears — the real relationship is a beta of : Microsoft moves noticeably more than the market, in the same direction\nIn the Arizona case, differencing wasn’t enough: month dummies halved the temperature coefficients. Newey-West SEs changed little, but they had to be checked"
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#summary",
+    "href": "week11-slides-no-answers.html#summary",
+    "title": "Time Series Regression",
+    "section": "Summary",
+    "text": "Summary\n\nTime series data lets us follow one unit over time, but trend, seasonality and random walks can all produce spurious results\nFirst differences (or percent/log changes) are the standard fix for trend; seasonal dummies handle seasonality\nSerial correlation doesn’t bias coefficients, but breaks standard errors — Newey-West SEs or a lagged DV both fix it\nEffects can arrive with a delay — lags let a regression capture that directly"
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#online-session",
+    "href": "week11-slides-no-answers.html#online-session",
+    "title": "Time Series Regression",
+    "section": "Online session",
+    "text": "Online session\nForecasting from time series data: cross-validation for time series, long- and short-horizon forecasts, ARIMA and VAR."
+  },
+  {
+    "objectID": "week11-slides-no-answers.html#coming-up",
+    "href": "week11-slides-no-answers.html#coming-up",
+    "title": "Time Series Regression",
+    "section": "Coming up",
+    "text": "Coming up\n\nWeek 12: Portfolio presentations and assessment review\n\nSubmit your notebook by 10am, then present it in the workshop"
+  },
+  {
+    "objectID": "week11-online-slides.html#section",
+    "href": "week11-online-slides.html#section",
+    "title": "Forecasting from Time Series Data",
+    "section": "",
+    "text": "Forecasting from time series data\nThe workshop found real relationships in time series data. This session: using that same data to predict what hasn’t happened yet."
+  },
+  {
+    "objectID": "week11-online-slides.html#planning-next-years-staffing",
+    "href": "week11-online-slides.html#planning-next-years-staffing",
+    "title": "Forecasting from Time Series Data",
+    "section": "Planning next year’s staffing",
+    "text": "Planning next year’s staffing\n\n\nBusiness question: a swimming pool operator needs to know roughly how many tickets will sell each day next year, to plan staffing and opening hours.\n\n\nForecasting is a special case of prediction — using only what’s happened up to today to say something about tomorrow. Same discipline as Week 10’s prediction content, applied to data where “the future” has a very literal meaning."
+  },
+  {
+    "objectID": "week11-online-slides.html#forecast-horizon-and-cross-validation",
+    "href": "week11-online-slides.html#forecast-horizon-and-cross-validation",
+    "title": "Forecasting from Time Series Data",
+    "section": "Forecast horizon and cross-validation",
+    "text": "Forecast horizon and cross-validation"
+  },
+  {
+    "objectID": "week11-online-slides.html#forecast-horizon",
+    "href": "week11-online-slides.html#forecast-horizon",
+    "title": "Forecasting from Time Series Data",
+    "section": "Forecast horizon",
+    "text": "Forecast horizon\n\nThe length of the live time series data still to come — the forecast horizon, \\(H\\)\nShort-horizon: a few periods ahead relative to the data (5 years of monthly data, forecast 3–12 months)\nLong-horizon: many periods ahead (5 years of daily data, forecast a year out)"
+  },
+  {
+    "objectID": "week11-online-slides.html#why-you-cant-just-shuffle-and-split",
+    "href": "week11-online-slides.html#why-you-cant-just-shuffle-and-split",
+    "title": "Forecasting from Time Series Data",
+    "section": "Why you can’t just shuffle and split",
+    "text": "Why you can’t just shuffle and split\nWe still need to test forecasts on data the model hasn’t seen. But a random shuffle destroys the one thing that makes it a time series: its order.\n\nTwo approaches, matched to the horizon:\n\nInsert test sets — for long-horizon forecasts, where serial correlation and trend matter less. Use all remaining observations, including those after the test set, as training data.\nRolling window — for short-horizon forecasts, where serial correlation matters. Training data always precedes the test set, so nothing “sees the future.”\n\n\n\nfunction cvFigure(dotRows, brackets) {\n  const n = dotRows[0].length;\n  const dotGap = 26, dotR = 6.5;\n  const marginLeft = 14, marginTop = 16, rowGap = 34;\n  const lineExtra = 24;\n  const svgWidth = marginLeft + (n - 1) * dotGap + lineExtra + 40;\n  const svgHeight = marginTop + (dotRows.length - 1) * rowGap + (brackets ? 66 : 20);\n\n  let body = \"\";\n  dotRows.forEach((row, r) =&gt; {\n    const y = marginTop + r * rowGap;\n    const lineEndX = marginLeft + (n - 1) * dotGap + (r === 0 ? lineExtra : 10);\n    body += `&lt;line x1=\"${marginLeft}\" y1=\"${y}\" x2=\"${lineEndX}\" y2=\"${y}\" stroke=\"#555\" stroke-width=\"1.3\"/&gt;`;\n    if (r === 0) {\n      body += `&lt;path d=\"M ${lineEndX} ${y} L ${lineEndX - 7} ${y - 4} L ${lineEndX - 7} ${y + 4} Z\" fill=\"#555\"/&gt;`;\n      body += `&lt;text x=\"${lineEndX + 6}\" y=\"${y + 4}\" font-family=\"sans-serif\" font-size=\"12\" fill=\"#555\"&gt;time&lt;/text&gt;`;\n    }\n    row.forEach((color, c) =&gt; {\n      const x = marginLeft + c * dotGap;\n      body += `&lt;circle cx=\"${x}\" cy=\"${y}\" r=\"${dotR}\" fill=\"${color}\" stroke=\"#333\" stroke-width=\"0.8\"/&gt;`;\n    });\n  });\n\n  if (brackets) {\n    const bracketY = marginTop + (dotRows.length - 1) * rowGap + 16;\n    brackets.forEach(({label, start, end}) =&gt; {\n      const x0 = marginLeft + start * dotGap - dotGap / 2;\n      const x1 = marginLeft + (end - 1) * dotGap + dotGap / 2;\n      body += `&lt;line x1=\"${x0}\" y1=\"${bracketY}\" x2=\"${x1}\" y2=\"${bracketY}\" stroke=\"#333\" stroke-width=\"1.2\"/&gt;`;\n      body += `&lt;line x1=\"${x0}\" y1=\"${bracketY}\" x2=\"${x0}\" y2=\"${bracketY - 7}\" stroke=\"#333\" stroke-width=\"1.2\"/&gt;`;\n      body += `&lt;line x1=\"${x1}\" y1=\"${bracketY}\" x2=\"${x1}\" y2=\"${bracketY - 7}\" stroke=\"#333\" stroke-width=\"1.2\"/&gt;`;\n      body += `&lt;text x=\"${(x0 + x1) / 2}\" y=\"${bracketY + 20}\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#1a1a2e\" text-anchor=\"middle\" font-weight=\"600\"&gt;${label}&lt;/text&gt;`;\n    });\n  }\n\n  return `&lt;svg width=\"${svgWidth}\" height=\"${svgHeight}\" viewBox=\"0 0 ${svgWidth} ${svgHeight}\"&gt;${body}&lt;/svg&gt;`;\n}\n\n\n\n\n\n\n\ncvTrain = \"#2d6a4f\"\ncvTest = \"#5b7fbd\"\ncvHoldout = \"#e0b23e\"\ncvUnused = \"#c9c9c9\"\ncvPool = 20\ncvHoldoutWidth = 4\ncvN = cvPool + cvHoldoutWidth\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ninsertTestRows = {\n  const testWidth = 4;\n  const starts = [1, 5, 9, 13, 16];\n  return starts.map(start =&gt; d3.range(cvN).map(c =&gt;\n    c &gt;= cvPool ? cvHoldout : (c &gt;= start && c &lt; start + testWidth ? cvTest : cvTrain)\n  ));\n}\n\n\n\n\n\n\n\nrollingWindowRows = {\n  const trainWidth = 8, testWidth = 4;\n  const starts = [0, 2, 4, 6, 8];\n  return starts.map(start =&gt; d3.range(cvN).map(c =&gt; {\n    if (c &gt;= cvPool) return cvHoldout;\n    if (c &gt;= start && c &lt; start + trainWidth) return cvTrain;\n    if (c &gt;= start + trainWidth && c &lt; start + trainWidth + testWidth) return cvTest;\n    return cvUnused;\n  }));\n}"
+  },
+  {
+    "objectID": "week11-online-slides.html#insert-test-sets-visually",
+    "href": "week11-online-slides.html#insert-test-sets-visually",
+    "title": "Forecasting from Time Series Data",
+    "section": "Insert test sets, visually",
+    "text": "Insert test sets, visually\n\nhtml`${cvFigure(insertTestRows, [\n  {label: \"Training\", start: 0, end: 16},\n  {label: \"Test\", start: 16, end: 20},\n  {label: \"Holdout\", start: 20, end: 24},\n])}`\n\n\n\n\n\n\nFive possible test-set positions, slid along the training data — training uses everything else, including observations that come after the test set. The holdout stays fixed at the end throughout."
+  },
+  {
+    "objectID": "week11-online-slides.html#rolling-window-visually",
+    "href": "week11-online-slides.html#rolling-window-visually",
+    "title": "Forecasting from Time Series Data",
+    "section": "Rolling window, visually",
+    "text": "Rolling window, visually\n\nhtml`${cvFigure(rollingWindowRows, [\n  {label: \"Unused\", start: 0, end: 8},\n  {label: \"Training\", start: 8, end: 16},\n  {label: \"Test\", start: 16, end: 20},\n  {label: \"Holdout\", start: 20, end: 24},\n])}`\n\n\n\n\n\n\nTraining always precedes test, and the whole window rolls forward — data the window hasn’t reached yet, or has already passed, stays unused. The holdout stays fixed at the end throughout."
+  },
+  {
+    "objectID": "week11-online-slides.html#long-horizon-trend-and-seasonality",
+    "href": "week11-online-slides.html#long-horizon-trend-and-seasonality",
+    "title": "Forecasting from Time Series Data",
+    "section": "Long-horizon: trend and seasonality",
+    "text": "Long-horizon: trend and seasonality"
+  },
+  {
+    "objectID": "week11-online-slides.html#two-ways-to-model-a-trend",
+    "href": "week11-online-slides.html#two-ways-to-model-a-trend",
+    "title": "Forecasting from Time Series Data",
+    "section": "Two ways to model a trend",
+    "text": "Two ways to model a trend\n\nAverage change: \\(\\hat y_{T+H} = y_T + H \\times \\widehat{\\Delta y}\\) — carries forward from the last observation\nTrend line: \\(\\hat y_t = \\hat\\alpha + \\hat\\delta t\\) — assumes \\(y\\) stays close to a fitted line, so one unusual last observation matters less\nNeither is inherently better — depends whether you trust the series to keep going from where it is, or to revert to its long-run pattern"
+  },
+  {
+    "objectID": "week11-online-slides.html#how-to-model-seasonality",
+    "href": "week11-online-slides.html#how-to-model-seasonality",
+    "title": "Forecasting from Time Series Data",
+    "section": "How to model seasonality",
+    "text": "How to model seasonality\n\nAdd a dummy variable for each season — month, day of week, or whichever cycle actually matters\nOne category held out as reference, exactly like any other categorical variable (Week 6)\n\n\\[y_t^E = \\alpha + \\delta t + \\gamma_{Feb} D_{Feb} + \\gamma_{Mar} D_{Mar} + \\dots + \\gamma_{Dec} D_{Dec}\\]\n\n\nReal seasonality is rarely just one cycle — month and day of week can both matter, plus special events (holidays, school terms), and interactions between them (weekends behave differently in summer than in winter)\nEach addition is one more set of dummies: the model grows, and so does the risk of fitting a few unusual weekends as if they were “seasonality”"
+  },
+  {
+    "objectID": "week11-online-slides.html#case-study-swimming-pool-ticket-sales",
+    "href": "week11-online-slides.html#case-study-swimming-pool-ticket-sales",
+    "title": "Forecasting from Time Series Data",
+    "section": "Case study: swimming pool ticket sales",
+    "text": "Case study: swimming pool ticket sales\n\nDaily ticket sales at a swimming pool in Albuquerque, 2010–2016: 2,557 days of real transactions\nBusiness question already on the table: forecast next year’s daily demand\nClear seasonality: summer months and weekends dominate\n\n\n{\n  const monthChart = Plot.plot({\n    width: 340, height: 410,\n    x: {label: \"Month\", domain: swim_by_month.map(d =&gt; d.label)},\n    y: {label: \"Avg. tickets/day\"},\n    marks: [Plot.barY(swim_by_month, {x: \"label\", y: \"avg\", fill: \"#5b7fbd\"}), Plot.ruleY([0])]\n  })\n  const dowChart = Plot.plot({\n    width: 340, height: 410,\n    x: {label: \"Day of week\", domain: swim_by_dow.map(d =&gt; d.label)},\n    y: {label: \"Avg. tickets/day\"},\n    marks: [Plot.barY(swim_by_dow, {x: \"label\", y: \"avg\", fill: \"#2d6a4f\"}), Plot.ruleY([0])]\n  })\n  return html`&lt;div style=\"display:flex;gap:24px;justify-content:center;\"&gt;${monthChart}${dowChart}&lt;/div&gt;`\n}"
+  },
+  {
+    "objectID": "week11-online-slides.html#building-up-the-model-on-real-data",
+    "href": "week11-online-slides.html#building-up-the-model-on-real-data",
+    "title": "Forecasting from Time Series Data",
+    "section": "Building up the model, on real data",
+    "text": "Building up the model, on real data\n\nmodel_specs = {\n    \"Trend only\": \"tickets ~ t\",\n    \"+ month\": \"tickets ~ t + C(month)\",\n    \"+ month + day of week\": \"tickets ~ t + C(month) + C(dow)\",\n}\n\nresults = []\nfor name, formula in model_specs.items():\n    model = smf.ols(formula, data=train).fit()\n    pred = model.predict(test)\n    rmse = np.sqrt(np.mean((test[\"tickets\"] - pred) ** 2))\n    results.append({\"model\": name, \"rmse\": round(rmse, 1)})\n\n\n{\n  return html`&lt;table style=\"margin:16px auto 0;font-family:sans-serif;font-size:1.05em;border-collapse:collapse;\"&gt;\n    &lt;tr style=\"border-bottom:2px solid #1a1a2e;\"&gt;&lt;th style=\"padding:6px 26px;\"&gt;Model&lt;/th&gt;&lt;th style=\"padding:6px 26px;\"&gt;Holdout RMSE&lt;/th&gt;&lt;/tr&gt;\n    ${swim_results.map(d =&gt; `&lt;tr style=\"border-bottom:1px solid #ddd;\"&gt;&lt;td style=\"padding:5px 26px;\"&gt;${d.model}&lt;/td&gt;&lt;td style=\"padding:5px 26px;text-align:center;\"&gt;${d.rmse.toFixed(1)}&lt;/td&gt;&lt;/tr&gt;`).join('')}\n  &lt;/table&gt;`\n}\n\n\n\n\n\n\n\nTrained on 2010–2015, tested on 2016: a holdout the model never saw. Adding month dummies cuts the error by more than a third."
+  },
+  {
+    "objectID": "week11-online-slides.html#actual-vs.-predicted-holdout-year",
+    "href": "week11-online-slides.html#actual-vs.-predicted-holdout-year",
+    "title": "Forecasting from Time Series Data",
+    "section": "Actual vs. predicted, holdout year",
+    "text": "Actual vs. predicted, holdout year\n\nPlot.plot({\n  width: 980, height: 440,\n  x: {label: \"Date\", type: \"utc\"}, y: {label: \"Daily ticket sales\"},\n  color: {legend: true, domain: [\"Actual (2016)\", \"Predicted\"], range: [\"#9fb3cc\", \"#c0392b\"]},\n  marks: [\n    Plot.line(swim_holdout_chart, {x: \"date\", y: \"actual\", stroke: () =&gt; \"Actual (2016)\", strokeWidth: 1, strokeOpacity: 0.7}),\n    Plot.line(swim_holdout_chart, {x: \"date\", y: \"predicted\", stroke: () =&gt; \"Predicted\", strokeWidth: 2.5}),\n  ]\n})\n\n\n\n\n\n\nGrey-blue: what actually happened in 2016, day by day — real, noisy demand. Red: what the model — trained only on 2010–2015 — predicted, before any of 2016 existed yet. It won’t catch every spike, but it tracks the real shape of the year closely."
+  },
+  {
+    "objectID": "week11-online-slides.html#does-the-trend-even-matter",
+    "href": "week11-online-slides.html#does-the-trend-even-matter",
+    "title": "Forecasting from Time Series Data",
+    "section": "Does the trend even matter?",
+    "text": "Does the trend even matter?\nDrop the trend and keep only month dummies, then check the same 2016 holdout:\n\nm_month_only = smf.ols(\"tickets ~ C(month)\", data=train).fit()\npred = m_month_only.predict(test)\nrmse = np.sqrt(np.mean((test[\"tickets\"] - pred) ** 2))\n\n\nhtml`&lt;table style=\"margin:14px auto 0;font-family:sans-serif;font-size:1.05em;border-collapse:collapse;\"&gt;\n  &lt;tr style=\"border-bottom:2px solid #1a1a2e;\"&gt;&lt;th style=\"padding:6px 26px;\"&gt;Model&lt;/th&gt;&lt;th style=\"padding:6px 26px;\"&gt;Holdout RMSE&lt;/th&gt;&lt;/tr&gt;\n  &lt;tr style=\"border-bottom:1px solid #ddd;\"&gt;&lt;td style=\"padding:5px 26px;\"&gt;Month only (no trend)&lt;/td&gt;&lt;td style=\"padding:5px 26px;text-align:center;font-weight:700;\"&gt;${rmse_month_only.toFixed(1)}&lt;/td&gt;&lt;/tr&gt;\n  ${swim_results.map(d =&gt; `&lt;tr style=\"border-bottom:1px solid #ddd;\"&gt;&lt;td style=\"padding:5px 26px;\"&gt;${d.model}&lt;/td&gt;&lt;td style=\"padding:5px 26px;text-align:center;\"&gt;${d.rmse.toFixed(1)}&lt;/td&gt;&lt;/tr&gt;`).join('')}\n&lt;/table&gt;`\n\n\n\n\n\n\n\nMonth only does exactly as well as trend plus month: the trend adds nothing here. Day of week brings the last small improvement. For this data, over this horizon, seasonality does almost all the work, which is worth knowing before building anything more complicated."
+  },
+  {
+    "objectID": "week11-online-slides.html#short-horizon-ar-and-arima",
+    "href": "week11-online-slides.html#short-horizon-ar-and-arima",
+    "title": "Forecasting from Time Series Data",
+    "section": "Short-horizon: AR and ARIMA",
+    "text": "Short-horizon: AR and ARIMA"
+  },
+  {
+    "objectID": "week11-online-slides.html#what-arima-is-for",
+    "href": "week11-online-slides.html#what-arima-is-for",
+    "title": "Forecasting from Time Series Data",
+    "section": "What ARIMA is for",
+    "text": "What ARIMA is for\n\nShort-horizon forecasts lean on whatever’s left once trend and seasonality are stripped out: the serial correlation in the remaining ups and downs — the same correlation that broke our standard errors in the workshop\nARIMA (AutoRegressive Integrated Moving Average) is a general-purpose way to model that leftover correlation, rather than guessing its shape by eye\nBuilt up one piece at a time: AR — predict from the series’ own past values; I — difference first, if the series isn’t stationary; MA — predict from past shocks instead of past values"
+  },
+  {
+    "objectID": "week11-online-slides.html#autoregressive-models",
+    "href": "week11-online-slides.html#autoregressive-models",
+    "title": "Forecasting from Time Series Data",
+    "section": "Autoregressive models",
+    "text": "Autoregressive models\n\\[y_t^E = \\beta_0 + \\beta_1 y_{t-1}\\]\n\nThe simplest AR(1) model: today’s value predicted from yesterday’s alone\n\\(\\beta_1\\) is just the first-order serial correlation coefficient from the workshop, wearing a forecasting hat\n\\(\\beta_1 = 1\\) is a random walk (a unit root — this morning’s test again, now put to work); \\(\\beta_1 = 0\\) is white noise — nothing left to forecast from the series itself\n\n\nSame serial correlation, opposite reaction: in the workshop it was a problem to fix, because it broke the standard errors of an explanatory model. Here it’s the whole point — if today’s value is correlated with yesterday’s, that correlation is exactly what lets us predict it."
+  },
+  {
+    "objectID": "week11-online-slides.html#forecasting-further-ahead-with-ar1",
+    "href": "week11-online-slides.html#forecasting-further-ahead-with-ar1",
+    "title": "Forecasting from Time Series Data",
+    "section": "Forecasting further ahead with AR(1)",
+    "text": "Forecasting further ahead with AR(1)\nOne-period-ahead is direct. Further out, plug the forecast back in as if it were data:\n\\[\\hat y_{T+1} = \\hat\\beta_0 + \\hat\\beta_1 y_T \\qquad \\hat y_{T+2} = \\hat\\beta_0 + \\hat\\beta_1 \\hat y_{T+1} = \\hat\\beta_0(1+\\hat\\beta_1) + \\hat\\beta_1^2 y_T\\]\n\nSince \\(|\\hat\\beta_1| &lt; 1\\), each extra step ahead shrinks that power further — the forecast fades toward its long-run average the further out it reaches, exactly the “reverts to a stable pattern” behaviour from the trend slide earlier."
+  },
+  {
+    "objectID": "week11-online-slides.html#the-innovation",
+    "href": "week11-online-slides.html#the-innovation",
+    "title": "Forecasting from Time Series Data",
+    "section": "The innovation",
+    "text": "The innovation\n\\[e_t = y_t - y_t^E \\qquad y_t = y_t^E + e_t\\]\nThe innovation: what’s new in \\(y_t\\), on top of everything predictable from its own past. Formally the same idea as a prediction error — but now it’s past innovations doing the predicting."
+  },
+  {
+    "objectID": "week11-online-slides.html#from-ar1-to-arp",
+    "href": "week11-online-slides.html#from-ar1-to-arp",
+    "title": "Forecasting from Time Series Data",
+    "section": "From AR(1) to AR(p)",
+    "text": "From AR(1) to AR(p)\n\\[y_t = \\beta_0 + \\beta_1 y_{t-1} + \\beta_2 y_{t-2} + \\dots + \\beta_p y_{t-p} + e_t\\]\n\nAR(p): predict \\(y_t\\) from up to \\(p\\) of its own lags, not just one — a flexible way to model how a shock’s influence fades\nThis is ARIMA(p,0,0) in the three-letter notation about to follow: AR(p), no differencing, no moving-average part"
+  },
+  {
+    "objectID": "week11-online-slides.html#in-changes-arimap10",
+    "href": "week11-online-slides.html#in-changes-arimap10",
+    "title": "Forecasting from Time Series Data",
+    "section": "In changes: ARIMA(p,1,0)",
+    "text": "In changes: ARIMA(p,1,0)\n\\[\\Delta y_t = \\beta_0 + \\beta_1 \\Delta y_{t-1} + \\dots + \\beta_p \\Delta y_{t-p} + e_t\\]\nSame AR(p) idea, written in first differences instead of levels — the natural choice whenever the series itself has a unit root. \\(\\beta_0\\) now captures any trend in the differenced series; \\(e_t\\) is how much that period’s change surprised the AR(p) part."
+  },
+  {
+    "objectID": "week11-online-slides.html#moving-average-models-ma1",
+    "href": "week11-online-slides.html#moving-average-models-ma1",
+    "title": "Forecasting from Time Series Data",
+    "section": "Moving average models: MA(1)",
+    "text": "Moving average models: MA(1)\n\\[y_t = e_t + \\theta e_{t-1}\\]\n\nA linear combination of innovations, not of past \\(y\\) values — not a regression, so \\(\\theta\\) isn’t a regression coefficient and OLS can’t estimate it (fit by maximum likelihood instead)\nFirst-order serial correlation here is \\(\\theta / (1+\\theta^2)\\) — stronger the larger \\(|\\theta|\\)"
+  },
+  {
+    "objectID": "week11-online-slides.html#maq-and-how-it-differs-from-ar",
+    "href": "week11-online-slides.html#maq-and-how-it-differs-from-ar",
+    "title": "Forecasting from Time Series Data",
+    "section": "MA(q), and how it differs from AR",
+    "text": "MA(q), and how it differs from AR\n\\[y_t = e_t + \\theta_1 e_{t-1} + \\dots + \\theta_q e_{t-q}\\]\n\nThe key contrast with AR: an MA(q)’s serial correlation is strong up to lag \\(q\\), then drops to exactly zero beyond it. An AR model’s serial correlation fades gradually instead, never quite hitting zero. Different real-world patterns call for different letters — which is exactly why ARIMA offers both."
+  },
+  {
+    "objectID": "week11-online-slides.html#arimapdq-putting-it-together",
+    "href": "week11-online-slides.html#arimapdq-putting-it-together",
+    "title": "Forecasting from Time Series Data",
+    "section": "ARIMA(p,d,q): putting it together",
+    "text": "ARIMA(p,d,q): putting it together\n\\[y_t = \\beta_0 + \\beta_1 y_{t-1} + \\dots + \\beta_p y_{t-p} + e_t + \\theta_1 e_{t-1} + \\dots + \\theta_q e_{t-q}\\]\n\nAR(p) + MA(q) together, optionally on I(d)-differenced data instead of levels\nFlexible enough to approximate almost any serial correlation pattern — which is also why there’s no shortcut to picking \\((p,d,q)\\) by formula alone"
+  },
+  {
+    "objectID": "week11-online-slides.html#how-do-you-choose-p-d-q",
+    "href": "week11-online-slides.html#how-do-you-choose-p-d-q",
+    "title": "Forecasting from Time Series Data",
+    "section": "How do you choose (p, d, q)?",
+    "text": "How do you choose (p, d, q)?\n\nWhichever combination works best in a cross-validated holdout check — there’s no formula that picks it for you\nIn practice: keep it small. \\(d \\in \\{0,1\\}\\), \\(p,q \\in \\{0,1,2\\}\\) covers almost every case that comes up\n“Auto-ARIMA” tools exist that search this grid automatically — useful, but worth understanding what they’re actually comparing"
+  },
+  {
+    "objectID": "week11-online-slides.html#case-study-case-shiller-home-price-index",
+    "href": "week11-online-slides.html#case-study-case-shiller-home-price-index",
+    "title": "Forecasting from Time Series Data",
+    "section": "Case study: Case-Shiller home price index",
+    "text": "Case study: Case-Shiller home price index\n\nMonthly home price index, Los Angeles, 2000–2018 (FRED)\nTrain on 2000–2016, forecast the 12 months of 2017, which the model never saw\nTry a few \\((p,d,q)\\) specifications, pick by holdout RMSE — exactly the model-selection discipline from Week 10\n\n\nfrom statsmodels.tsa.arima.model import ARIMA\n\nmodel = ARIMA(train, order=(2, 1, 0)).fit()\nforecast = model.get_forecast(steps=12)"
+  },
+  {
+    "objectID": "week11-online-slides.html#real-model-comparison",
+    "href": "week11-online-slides.html#real-model-comparison",
+    "title": "Forecasting from Time Series Data",
+    "section": "Real model comparison",
+    "text": "Real model comparison\nHoldout RMSE needs the 2017 data held back. AIC and BIC don’t — they’re computed from the training fit alone, the Week 10 shortcut for when a holdout isn’t available. Do they agree here?\n\n{\n  return html`&lt;table style=\"margin:16px auto 0;font-family:sans-serif;font-size:1em;border-collapse:collapse;\"&gt;\n    &lt;tr style=\"border-bottom:2px solid #1a1a2e;\"&gt;&lt;th style=\"padding:6px 26px;\"&gt;ARIMA(p,d,q)&lt;/th&gt;&lt;th style=\"padding:6px 26px;\"&gt;Holdout RMSE&lt;/th&gt;&lt;th style=\"padding:6px 26px;\"&gt;AIC&lt;/th&gt;&lt;th style=\"padding:6px 26px;\"&gt;BIC&lt;/th&gt;&lt;/tr&gt;\n    ${arima_rows.map(d =&gt; `&lt;tr style=\"border-bottom:1px solid #ddd;\"&gt;&lt;td style=\"padding:5px 26px;text-align:center;\"&gt;${d.order}&lt;/td&gt;&lt;td style=\"padding:5px 26px;text-align:center;\"&gt;${d.rmse.toFixed(2)}&lt;/td&gt;&lt;td style=\"padding:5px 26px;text-align:center;\"&gt;${d.aic}&lt;/td&gt;&lt;td style=\"padding:5px 26px;text-align:center;\"&gt;${d.bic}&lt;/td&gt;&lt;/tr&gt;`).join('')}\n  &lt;/table&gt;`\n}\n\n\n\n\n\n\n\nAll three agree \\((2,0,0)\\) — no differencing, fitted on the level of the index — is clearly the worst. The undifferenced series isn’t stationary, and the forecast pays for it.\n\n\nBut they don’t agree on the best: AIC and BIC both prefer the simplest model, \\((1,1,0)\\) — BIC’s heavier penalty for extra parameters makes this even clearer. The real holdout RMSE narrowly prefers \\((2,1,0)\\) instead. A cheap, holdout-free shortcut and the real test of forecasting performance don’t have to land on the same answer."
+  },
+  {
+    "objectID": "week11-online-slides.html#forecast-with-uncertainty",
+    "href": "week11-online-slides.html#forecast-with-uncertainty",
+    "title": "Forecasting from Time Series Data",
+    "section": "Forecast with uncertainty",
+    "text": "Forecast with uncertainty\n\nPlot.plot({\n  width: 700, height: 490,\n  x: {label: \"Date\", type: \"utc\"}, y: {label: \"Case-Shiller price index\"},\n  marks: [\n    Plot.line(arima_forecast_chart, {x: \"date\", y: \"actual\", stroke: \"#5b7fbd\"}),\n    Plot.areaY(arima_forecast_chart.filter(d =&gt; d.lo !== null), {x: \"date\", y1: \"lo\", y2: \"hi\", fill: \"#2d6a4f\", fillOpacity: 0.15}),\n    Plot.line(arima_forecast_chart, {x: \"date\", y: \"predicted\", stroke: \"#2d6a4f\", strokeDasharray: \"3,3\"}),\n  ]\n})\n\n\n\n\n\n\n\nhtml`&lt;p&gt;Best model: &lt;b&gt;${best_arima_label}&lt;/b&gt;, holdout RMSE &lt;b&gt;${best_arima_rmse_display.toFixed(2)}&lt;/b&gt;. The shaded band is an 80% prediction interval, and it widens the further out the forecast reaches, exactly as Week 10's prediction-interval logic predicts.&lt;/p&gt;`"
+  },
+  {
+    "objectID": "week11-online-slides.html#var-bringing-in-other-variables",
+    "href": "week11-online-slides.html#var-bringing-in-other-variables",
+    "title": "Forecasting from Time Series Data",
+    "section": "VAR — bringing in other variables",
+    "text": "VAR — bringing in other variables"
+  },
+  {
+    "objectID": "week11-online-slides.html#forecasting-with-help-from-x",
+    "href": "week11-online-slides.html#forecasting-with-help-from-x",
+    "title": "Forecasting from Time Series Data",
+    "section": "Forecasting with help from x",
+    "text": "Forecasting with help from x\n\nShort-horizon forecasts often improve with other variables — but now you need forecasts of those too\nVector autoregression (VAR): a set of time series regressions, one per variable, where every equation’s right-hand side is lags of every variable in the system\n\n\\[y_t^E = \\beta_{10} + \\beta_{11}y_{t-1} + \\beta_{12}x_{t-1} \\qquad x_t^E = \\beta_{20} + \\beta_{21}y_{t-1} + \\beta_{22}x_{t-1}\\]\n\nMore coefficients to estimate means more estimation error — the hope is that \\(x\\) still nets out an improvement"
+  },
+  {
+    "objectID": "week11-online-slides.html#forecasting-further-ahead-with-var",
+    "href": "week11-online-slides.html#forecasting-further-ahead-with-var",
+    "title": "Forecasting from Time Series Data",
+    "section": "Forecasting further ahead with VAR",
+    "text": "Forecasting further ahead with VAR\nOne period ahead only needs the first equation — \\(y_T\\) and \\(x_T\\) are both already known:\n\\[\\hat y_{T+1} = \\hat\\beta_{10} + \\hat\\beta_{11} y_T + \\hat\\beta_{12} x_T\\]\n\nFurther ahead needs both equations — \\(x\\) has to be forecast too, then fed back in just like \\(y\\):\n\\[\\hat y_{T+2} = \\hat\\beta_{10} + \\hat\\beta_{11}\\hat y_{T+1} + \\hat\\beta_{12}\\hat x_{T+1}\\]\nwhere \\(\\hat x_{T+1} = \\hat\\beta_{20} + \\hat\\beta_{21} y_T + \\hat\\beta_{22} x_T\\) comes from the second equation. The same recursive plug-back-in as AR(1) — just with two series doing it together."
+  },
+  {
+    "objectID": "week11-online-slides.html#does-it-help-here",
+    "href": "week11-online-slides.html#does-it-help-here",
+    "title": "Forecasting from Time Series Data",
+    "section": "Does it help here?",
+    "text": "Does it help here?\nAdding California’s unemployment rate to a VAR(2), forecasting the same 2017 holdout:\n\nfrom statsmodels.tsa.api import VAR\n\n# Both series first-differenced: VAR needs stationary inputs, like the ARIMA's d = 1\nvar_train = df[[\"price_index_sa\", \"unemployment_sa\"]].diff().dropna()\n\nvar_model = VAR(var_train).fit(2)\nvar_forecast_diffs = var_model.forecast(var_train.values[-2:], steps=len(test))\n\n# Undo the differencing: cumulative sum of forecast differences, added back onto\n# the last known level\nvar_levels = train.iloc[-1] + np.cumsum(var_forecast_diffs[:, 0])\nvar_rmse = np.sqrt(np.mean((test.values - var_levels) ** 2))\n\n\n{\n  return html`&lt;div style=\"text-align:center;padding-top:10px;\"&gt;\n    &lt;table style=\"margin:0 auto;font-family:sans-serif;font-size:1.1em;border-collapse:collapse;\"&gt;\n      &lt;tr style=\"border-bottom:2px solid #1a1a2e;\"&gt;&lt;th style=\"padding:6px 26px;\"&gt;Model&lt;/th&gt;&lt;th style=\"padding:6px 26px;\"&gt;Holdout RMSE&lt;/th&gt;&lt;/tr&gt;\n      &lt;tr style=\"border-bottom:1px solid #ddd;\"&gt;&lt;td style=\"padding:5px 26px;\"&gt;Best ARIMA, ${best_arima_label.replace(/ /g, \"\")}&lt;/td&gt;&lt;td style=\"padding:5px 26px;text-align:center;\"&gt;${best_arima_rmse_display.toFixed(2)}&lt;/td&gt;&lt;/tr&gt;\n      &lt;tr&gt;&lt;td style=\"padding:5px 26px;\"&gt;VAR(2) with unemployment&lt;/td&gt;&lt;td style=\"padding:5px 26px;text-align:center;font-weight:700;\"&gt;${var_rmse_display.toFixed(2)}&lt;/td&gt;&lt;/tr&gt;\n    &lt;/table&gt;\n  &lt;/div&gt;`\n}\n\n\n\n\n\n\n\nHere VAR beats the best ARIMA: unemployment seems to carry information about where home prices are heading. But this is one 12-month holdout, and the textbook’s own version of this case study found VAR didn’t help on its window. Same method, different window, different answer: check it on your own data rather than assuming either way."
+  },
+  {
+    "objectID": "week11-online-slides.html#external-validity-in-time-series",
+    "href": "week11-online-slides.html#external-validity-in-time-series",
+    "title": "Forecasting from Time Series Data",
+    "section": "External validity in time series",
+    "text": "External validity in time series"
+  },
+  {
+    "objectID": "week11-online-slides.html#the-one-assumption-everything-rests-on",
+    "href": "week11-online-slides.html#the-one-assumption-everything-rests-on",
+    "title": "Forecasting from Time Series Data",
+    "section": "The one assumption everything rests on",
+    "text": "The one assumption everything rests on\n\nExternal validity in forecasting means stationarity: the patterns you learned from the training data — trend, seasonality, correlation structure — have to still hold in the live data\nThis is a much bigger risk in time series than in cross-sectional prediction, because forecasting is by design about a period you’ve never observed\nNo amount of cross-validation on historical data can fully rule this out: a structural break (a pandemic, a housing crash) breaks every model here equally"
+  },
+  {
+    "objectID": "week11-online-slides.html#summary",
+    "href": "week11-online-slides.html#summary",
+    "title": "Forecasting from Time Series Data",
+    "section": "Summary",
+    "text": "Summary\n\nForecasting is prediction with a time index — but cross-validation has to respect order: inserted test sets for long horizons, rolling windows for short ones\nLong-horizon forecasts lean on trend and seasonality — often seasonality alone does most of the work\nShort-horizon forecasts lean on serial correlation — AR and ARIMA models capture it directly, chosen by holdout RMSE like any other prediction model\nVAR can improve a forecast by bringing in other variables, at the cost of needing to forecast those too — and whether it actually helps is itself an empirical, not automatic, question"
+  },
+  {
+    "objectID": "week11-online-slides.html#coming-up",
+    "href": "week11-online-slides.html#coming-up",
+    "title": "Forecasting from Time Series Data",
+    "section": "Coming up",
+    "text": "Coming up\n\nWeek 12: Portfolio presentations and assessment review\n\nSubmit your notebook by 10am, then present it in the workshop"
   }
 ]

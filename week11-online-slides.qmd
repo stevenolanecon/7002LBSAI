@@ -1,7 +1,6 @@
 ---
 title: "Forecasting from Time Series Data"
 subtitle: "7002LBSAI Research Methods in Analytics — Week 11 Online Session"
-search: false
 format:
   revealjs:
     theme: simple
